@@ -85,6 +85,7 @@ brew "xcodegen"
 
 # Containers
 brew "podman"
+brew "podman-compose"
 
 # Misc
 brew "awscli"
