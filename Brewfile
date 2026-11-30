@@ -44,6 +44,12 @@ brew "gh"
 brew "git"
 brew "git-filter-repo"
 
+# Issue tracking. The formula lives in the ledger repo rather than a
+# homebrew-ledger repo, so the tap needs its URL. Use the full name, since
+# homebrew-core's "ledger" is an accounting tool.
+tap "panchr/ledger", "https://github.com/panchr/ledger", trusted: true
+brew "panchr/ledger/ledger"
+
 # Emacs
 tap "d12frosted/emacs-plus", trusted: true
 brew "d12frosted/emacs-plus/emacs-plus@30"
