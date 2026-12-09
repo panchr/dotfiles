@@ -66,6 +66,7 @@ Kali)
 	"${PACKAGE_MANAGER[@]}" install \
 		avahi-daemon \
 		bat \
+		btop \
 		bubblewrap \
 		curl \
 		emacs-nox \
@@ -75,7 +76,10 @@ Kali)
 		jq \
 		openssh-server \
 		ripgrep \
+		rsync \
 		socat \
+		tmux \
+		tree \
 		zsh
 
 	# spice-vdagent shares the clipboard with the host when Kali runs as a SPICE

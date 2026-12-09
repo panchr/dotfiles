@@ -20,25 +20,11 @@ fi
 
 link_zsh_config
 
-# Setup tmux and tpm.
-ln -s -f "$CONFIG_DIR/tmux/tmux.conf" ~/.tmux.conf
-
-# If the tpm symlink already exists, clean it up.
-if [ ! -d ~/.tmux/plugins/tpm ]; then
-	mkdir -p ~/.tmux/plugins
-	git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-	~/.tmux/plugins/tpm/bin/install_plugins
-fi
-~/.tmux/plugins/tpm/bin/clean_plugins
-
+setup_tmux
 link_ghostty_config
-
 link_claude_config
 link_opencode_config
-
-# btop (system monitor).
-mkdir -p ~/.config/btop
-ln -s -f "$CONFIG_DIR/misc/btop.conf" ~/.config/btop/btop.conf
+link_btop_config
 
 # Menubar app preferences (Rectangle for window management). These are imported
 # rather than symlinked because cfprefsd replaces its plists by atomic rename,
@@ -74,13 +60,4 @@ if [ -d "$UNRUSHED_IO" ]; then
 fi
 
 init_doom
-
-# Configure git.
-# TODO(rushy_panchal): This fails when PATH does not properly point to Homebrew, because it
-# relies on a newer version of Git than MacOS installs.
-git config set --global --all --fixed-value --value="$CONFIG_DIR/git/gitconfig" include.path "$CONFIG_DIR/git/gitconfig"
-if command -v riff >/dev/null; then
-	# Configure the 'riff' git differ.
-	# See: https://github.com/walles/riff.
-	git config set --global --all --fixed-value --value="$CONFIG_DIR/git/diffconfig" include.path "$CONFIG_DIR/git/diffconfig"
-fi
+link_git_config

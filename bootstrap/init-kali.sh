@@ -1,8 +1,8 @@
 #!/bin/bash
 #
 # init-kali.sh sets up a Kali machine, usually a VM: packages (through
-# install-packages.sh), zsh, Ghostty, the coding agents, Doom, an SSH server,
-# and a few desktop defaults. init.sh hands off to it on Kali.
+# install-packages.sh), zsh, tmux, btop, git, Ghostty, the coding agents, Doom,
+# an SSH server, and a few desktop defaults. init.sh hands off to it on Kali.
 
 set -euxo pipefail
 
@@ -67,6 +67,9 @@ use_natural_scrolling() {
 
 use_zsh_login_shell
 link_zsh_config
+setup_tmux
+link_btop_config
+link_git_config
 link_ghostty_config
 link_claude_config
 link_opencode_config

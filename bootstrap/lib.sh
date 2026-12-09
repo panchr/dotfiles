@@ -32,6 +32,36 @@ link_zsh_config() {
 	ln -s -f "$CONFIG_DIR/zsh/zshrc" ~/.zshrc
 }
 
+# tpm and its plugins are cloned on the first run; later runs only prune
+# plugins that tmux.conf no longer lists.
+setup_tmux() {
+	ln -s -f "$CONFIG_DIR/tmux/tmux.conf" ~/.tmux.conf
+	if [ ! -d ~/.tmux/plugins/tpm ]; then
+		mkdir -p ~/.tmux/plugins
+		git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+		~/.tmux/plugins/tpm/bin/install_plugins
+	fi
+	~/.tmux/plugins/tpm/bin/clean_plugins
+}
+
+# btop (system monitor).
+link_btop_config() {
+	mkdir -p ~/.config/btop
+	ln -s -f "$CONFIG_DIR/misc/btop.conf" ~/.config/btop/btop.conf
+}
+
+# Configure git.
+# TODO(rushy_panchal): This fails when PATH does not properly point to Homebrew, because it
+# relies on a newer version of Git than MacOS installs.
+link_git_config() {
+	git config set --global --all --fixed-value --value="$CONFIG_DIR/git/gitconfig" include.path "$CONFIG_DIR/git/gitconfig"
+	if command -v riff >/dev/null; then
+		# Configure the 'riff' git differ.
+		# See: https://github.com/walles/riff.
+		git config set --global --all --fixed-value --value="$CONFIG_DIR/git/diffconfig" include.path "$CONFIG_DIR/git/diffconfig"
+	fi
+}
+
 link_ghostty_config() {
 	mkdir -p ~/.config
 	if [ ! -L ~/.config/ghostty ]; then
