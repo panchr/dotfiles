@@ -1,8 +1,8 @@
 #!/bin/bash
 #
 # init-kali.sh sets up a Kali machine, usually a VM: packages (through
-# install-packages.sh), zsh, Ghostty, the coding agents, Doom, and a few desktop
-# defaults. init.sh hands off to it on Kali.
+# install-packages.sh), zsh, Ghostty, the coding agents, Doom, an SSH server,
+# and a few desktop defaults. init.sh hands off to it on Kali.
 
 set -euxo pipefail
 
@@ -48,6 +48,14 @@ make_qterminal_opaque() {
 	fi
 }
 
+# Ghostty is too slow under the VM's software OpenGL, so the Mac's Ghostty
+# reaches the VM over SSH instead, at kali.local through avahi's mDNS. Password
+# login stays on, as Debian ships it: UTM's shared network keeps the VM off the
+# LAN. Kali leaves network services disabled, hence the explicit enable.
+enable_ssh_server() {
+	sudo systemctl enable --now ssh avahi-daemon
+}
+
 # This goes through Xorg rather than Xfce's per-device setting because the
 # pointer's name differs between VM backends. Xfce leaves it alone unless its
 # "Reverse scroll direction" box has been toggled. It applies from next login.
@@ -64,4 +72,5 @@ link_claude_config
 link_opencode_config
 make_qterminal_opaque
 use_natural_scrolling
+enable_ssh_server
 init_doom

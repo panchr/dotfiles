@@ -64,6 +64,7 @@ Kali)
 	# bubblewrap and socat back Claude Code's sandbox, which settings.json turns
 	# on.
 	"${PACKAGE_MANAGER[@]}" install \
+		avahi-daemon \
 		bat \
 		bubblewrap \
 		curl \
@@ -72,6 +73,7 @@ Kali)
 		fzf \
 		git \
 		jq \
+		openssh-server \
 		ripgrep \
 		socat \
 		zsh
