@@ -2,11 +2,13 @@
 
 ## Installation
 
-You can clone the repository wherever you want. (I like to keep it in `~/Projects/config/dotfiles`). Then run `bootstrap/init.sh`, which sets up configuration and Doom.
+On a new machine (macOS, Kali or Ubuntu), run:
 
 ```bash
-git clone https://github.com/panchr/dotfiles.git && cd dotfiles && bootstrap/init.sh
+curl -fsSL https://raw.githubusercontent.com/panchr/dotfiles/master/install.sh | bash
 ```
+
+This clones the repository to `~/projects/config/dotfiles` and runs `bootstrap/init.sh`, which installs packages and sets up configuration and Doom. To clone it elsewhere, set `DOTFILES_DIR` (`curl ... | DOTFILES_DIR=~/dotfiles bash`). In an existing clone, run `bootstrap/init.sh` directly.
 
 ### macOS preferences
 
