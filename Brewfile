@@ -31,6 +31,7 @@ brew "prettier"
 brew "mise"
 brew "asciinema"
 brew "hyperfine"
+brew "aria2"
 
 tap "teamookla/speedtest", trusted: true
 brew "teamookla/speedtest/speedtest"
