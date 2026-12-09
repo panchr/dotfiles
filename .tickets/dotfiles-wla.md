@@ -2,7 +2,7 @@
 id: dotfiles-wla
 status: open
 deps: []
-links: []
+links: [dot-bx12]
 created: 2026-02-25T12:27:42Z
 type: task
 priority: 1
