@@ -8,7 +8,7 @@ WORKDIR /config
 COPY ./ ./
 
 RUN chmod +x ./bootstrap/*.sh
-RUN bash ./bootstrap/init-doom.sh
+RUN bash ./bootstrap/components/doom.sh
 
 ENV TERM=xterm-256color
 ENTRYPOINT ["emacs", "-nw"]

@@ -1,12 +1,14 @@
 #!/bin/bash
+#
+# Doom Emacs: the pinned Doom checkout in ~/.config/emacs, driven by the
+# repository's config in ~/.config/doom. Emacs itself comes from the platform's
+# packages.
 
 set -euxo pipefail
+source "$(dirname -- "${BASH_SOURCE[0]}")/../lib.sh"
 
 # Pinned Doom Emacs version (commit hash from doomemacs/doomemacs).
 DOOM_PIN="d8d7544"
-
-SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
-CONFIG_DIR=$(cd -- "$SCRIPT_DIR/.." && pwd -P)
 
 # Uninstall any old Emacs configuration, by moving it elsewhere. If it's a link,
 # just remove it.
@@ -48,7 +50,7 @@ fi
 # terminal Emacs as set-mark instead of being swallowed by the OS.
 # The XML plist form is required because the old-style form writes strings
 # instead of bool/int, and the hotkey daemon ignores it.
-if [[ "$(uname)" == "Darwin" ]]; then
+if [ "$PLATFORM" = macos ]; then
 	defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys \
 		-dict-add 60 \
 		'<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>262144</integer></array><key>type</key><string>standard</string></dict></dict>'

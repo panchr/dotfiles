@@ -51,8 +51,8 @@ linux*)
     # Ubuntu's /etc/zsh/zshrc otherwise runs a full, audited compinit before
     # ~/.zshrc gets a chance to run its own cached one.
     skip_global_compinit=1
-    # User-level installs (Claude Code, and on Kali the bat and opencode links)
-    # live here. Debian adds it to PATH from ~/.profile, which zsh never reads.
+    # User-level installs (Claude Code, and the bat and opencode links) live
+    # here. Debian adds it to PATH from ~/.profile, which zsh never reads.
     typeset -U path
     if [[ -d ~/.local/bin ]]; then
         path=( ~/.local/bin $path )
