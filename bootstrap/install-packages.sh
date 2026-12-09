@@ -4,6 +4,7 @@ set -euxo pipefail
 
 DIR="$(dirname -- "$BASH_SOURCE")"
 CONFIG_DIR=$(cd -- "$DIR/.." && pwd -P)
+source "$DIR/lib.sh"
 
 usage() {
 	cat <<-EOF
@@ -32,7 +33,7 @@ REPOSITORY_MANAGER=(brew tap)
 # Kali gets its own branch because the generic Linux one assumes Ubuntu: it
 # adds PPAs and builds Emacs against jammy's sources.
 PLATFORM=$(uname)
-if [ "$PLATFORM" = Linux ] && [ -r /etc/os-release ] && (. /etc/os-release && [ "${ID:-}" = kali ]); then
+if is_kali; then
 	PLATFORM=Kali
 fi
 
@@ -81,6 +82,25 @@ Kali)
 		"${PACKAGE_MANAGER[@]}" install spice-vdagent
 	fi
 
+	# Neither Kali nor Debian packages Ghostty. Its docs point Debian users at
+	# mkasberg/ghostty-ubuntu's community .debs, whose forky build matches the
+	# Debian testing that Kali rolling follows. That project's install.sh only
+	# knows Kali 2025 (mapped to trixie), so the .deb is fetched directly. It is
+	# installed once and not upgraded by later runs.
+	if ! command -v ghostty >/dev/null; then
+		GHOSTTY_DEB_URL=$(curl -fsSL https://api.github.com/repos/mkasberg/ghostty-ubuntu/releases/latest |
+			jq -r --arg suffix "_$(dpkg --print-architecture)_forky.deb" \
+				'.assets[] | select(.name | endswith($suffix)) | .browser_download_url')
+		if [ -z "$GHOSTTY_DEB_URL" ]; then
+			echo "The latest ghostty-ubuntu release has no forky .deb for $(dpkg --print-architecture)." >&2
+			exit 1
+		fi
+		GHOSTTY_DEB=$(mktemp --suffix=.deb)
+		curl -fsSL -o "$GHOSTTY_DEB" "$GHOSTTY_DEB_URL"
+		"${PACKAGE_MANAGER[@]}" install "$GHOSTTY_DEB"
+		rm -f "$GHOSTTY_DEB"
+	fi
+
 	mkdir -p ~/.local/bin
 	# Debian names the binary batcat to avoid a clash with another package, but
 	# zshrc and its fzf previews call bat.
@@ -91,7 +111,7 @@ Kali)
 		curl -fsSL https://claude.ai/install.sh | bash
 	fi
 	# Left alone, the OpenCode installer appends to ~/.zshrc, which is the
-	# repository's copy once init.sh links it. Its binary is linked next to
+	# repository's copy once init-kali.sh links it. Its binary is linked next to
 	# Claude's instead, so one PATH entry covers both.
 	if [ ! -x ~/.opencode/bin/opencode ]; then
 		curl -fsSL https://opencode.ai/install | bash -s -- --no-modify-path
