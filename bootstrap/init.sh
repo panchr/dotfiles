@@ -110,6 +110,13 @@ make_qterminal_opaque() {
 	fi
 }
 
+# This goes through Xorg rather than Xfce's per-device setting because the
+# pointer's name differs between VM backends. Xfce leaves it alone unless its
+# "Reverse scroll direction" box has been toggled. It applies from next login.
+use_natural_scrolling() {
+	sudo install -D -m 0644 "$CONFIG_DIR/misc/xorg-natural-scrolling.conf" /etc/X11/xorg.conf.d/30-natural-scrolling.conf
+}
+
 "$SCRIPT_DIR/install-packages.sh"
 
 if is_kali; then
@@ -118,6 +125,7 @@ if is_kali; then
 	link_claude_config
 	link_opencode_config
 	make_qterminal_opaque
+	use_natural_scrolling
 	init_doom
 	exit 0
 fi
