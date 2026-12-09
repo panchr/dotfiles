@@ -51,23 +51,19 @@ linux*)
     # Ubuntu's /etc/zsh/zshrc otherwise runs a full, audited compinit before
     # ~/.zshrc gets a chance to run its own cached one.
     skip_global_compinit=1
-    # User-level installs (Claude Code, and the bat and opencode links) live
-    # here. Debian adds it to PATH from ~/.profile, which zsh never reads.
-    typeset -U path
-    if [[ -d ~/.local/bin ]]; then
-        path=( ~/.local/bin $path )
-    fi
     ;;
 freebsd*)
     # do nothing
     ;;
 esac
 
-# Tools built from the unrushed.io monorepo (`mise run //:bin` there, such as
-# git-remote-s3) land in its bin/.
-if [[ -d ~/projects/unrushed.io/bin ]]; then
-    path=( ~/projects/unrushed.io/bin $path )
-fi
+# User-level installs land here: Claude Code, the bat and opencode links, and
+# whatever a repository installs for everyday use, so no repository's own
+# path needs listing. Debian adds it from ~/.profile, which zsh never reads,
+# and macOS not at all. Added even before it exists, so a shell opened before
+# the first install still finds what lands there.
+typeset -U path
+path=( ~/.local/bin $path )
 
 # Doom is typically installed here, so make the 'doom' CLI available everywhere.
 if [[ -d ~/.config/emacs/bin ]]; then
