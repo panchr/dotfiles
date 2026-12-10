@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "ghidra": {
+        "type": "local",
+        "command": [
+          "{env:HOME}/.local/bin/pyghidra-mcp",
+          "--transport",
+          "stdio",
+          "--project-path",
+          "{env:HOME}/.local/share/pyghidra-mcp",
+          "--project-name",
+          "opencode"
+        ],
+        "environment": {
+          "GHIDRA_INSTALL_DIR": "/usr/share/ghidra"
+        },
+        "timeout": {
+          "startup": 180000
+        }
+      }
+    }
+  }
+}

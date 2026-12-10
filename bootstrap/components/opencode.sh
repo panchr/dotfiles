@@ -20,6 +20,11 @@ fi
 
 mkdir -p ~/.config/opencode
 ln -s -f "$CONFIG_DIR/opencode/opencode.jsonc" ~/.config/opencode/opencode.jsonc
+# OpenCode reads opencode.json alongside opencode.jsonc, so Kali's own settings,
+# such as the Ghidra MCP server, go in a file that only Kali links.
+if [ "$PLATFORM" = kali ]; then
+	ln -s -f "$CONFIG_DIR/opencode/opencode.kali.json" ~/.config/opencode/opencode.json
+fi
 ln -s -f "$CONFIG_DIR/claude/CLAUDE.md" ~/.config/opencode/AGENTS.md
 link_files_into "$CONFIG_DIR/opencode/agent" ~/.config/opencode/agent
 link_files_into "$CONFIG_DIR/claude/guidelines" ~/.config/opencode/guidelines

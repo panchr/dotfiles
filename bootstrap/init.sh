@@ -18,7 +18,7 @@ macos)
 	components=(zsh tmux btop ghostty claude opencode prefs-sync mise unrushed-io doom git)
 	;;
 kali)
-	components=(zsh tmux btop ghostty claude opencode qterminal natural-scrolling ssh-server doom git)
+	components=(zsh tmux btop ghostty claude opencode ghidra-mcp qterminal natural-scrolling ssh-server doom git)
 	;;
 ubuntu)
 	components=(zsh tmux btop claude opencode doom git)

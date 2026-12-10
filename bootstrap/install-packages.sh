@@ -51,9 +51,11 @@ kali)
 		emacs-nox \
 		fd-find \
 		fzf \
+		ghidra \
 		git \
 		jq \
 		openssh-server \
+		pipx \
 		ripgrep \
 		rsync \
 		socat \
