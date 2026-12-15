@@ -5,7 +5,7 @@
 On a new machine (macOS, Kali or Ubuntu), run:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/panchr/dotfiles/master/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/panchr/dotfiles/main/install.sh | bash
 ```
 
 This clones the repository to `~/projects/config/dotfiles` and runs `bootstrap/init.sh`, which installs packages and sets up configuration and Doom. To clone it elsewhere, set `DOTFILES_DIR` (`curl ... | DOTFILES_DIR=~/dotfiles bash`). In an existing clone, run `bootstrap/init.sh` directly.

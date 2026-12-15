@@ -4,7 +4,7 @@
 # HTTPS (no GitHub credentials needed) and runs bootstrap/init.sh. It is meant
 # to be piped from GitHub:
 #
-#   curl -fsSL https://raw.githubusercontent.com/panchr/dotfiles/master/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/panchr/dotfiles/main/install.sh | bash
 #
 # The checkout goes to ~/projects/config/dotfiles, or to $DOTFILES_DIR if set.
 # An existing checkout there is used as it is.
