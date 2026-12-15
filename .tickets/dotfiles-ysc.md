@@ -16,4 +16,4 @@ Add a code-reviewer variant agent focused specifically on cognitive complexity. 
 3. For each flagged function, suggest specific refactoring strategies: extract method, replace conditional with polymorphism, early returns, lookup tables, etc.
 4. Provide a file-level and repo-level summary with hotspots ranked by complexity score
 
-Implementation: create a new agent definition in claude/agents/ following the existing pattern (YAML frontmatter, tools: Read/Grep/Glob/Bash). Create a corresponding slash command in claude/commands/ that invokes it. The agent should be language-aware and load appropriate guidelines from ~/.claude/guidelines/.
+Implementation: create a new agent definition in components/claude/agents/ following the existing pattern (YAML frontmatter, tools: Read/Grep/Glob/Bash). Create a corresponding slash command in components/claude/commands/ that invokes it. The agent should be language-aware and load appropriate guidelines from ~/.claude/guidelines/.

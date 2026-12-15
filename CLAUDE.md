@@ -40,7 +40,7 @@ cp -rf source dest          # NOT: cp -r source dest
 
 **IMPORTANT**: This project uses **tk** for ALL issue tracking. Do NOT use markdown TODOs, task lists, or other tracking methods.
 
-tk is one bash script with no database or daemon, installed by `misc/mise.toml`. Each ticket is a markdown file with YAML frontmatter in `.tickets/` at the repository root, named by its id, so a ticket is read with `tk show <id>` or by opening the file. Commit ticket files in the same commit as the change that opened, updated or closed them. `tk` finds `.tickets/` from any subdirectory, but run `tk create` from the repository root: it takes a new id's prefix from the current directory's name (`dot-` at the root).
+tk is one bash script with no database or daemon, installed by `components/mise/mise.toml`. Each ticket is a markdown file with YAML frontmatter in `.tickets/` at the repository root, named by its id, so a ticket is read with `tk show <id>` or by opening the file. Commit ticket files in the same commit as the change that opened, updated or closed them. `tk` finds `.tickets/` from any subdirectory, but run `tk create` from the repository root: it takes a new id's prefix from the current directory's name (`dot-` at the root).
 
 ### Why tk?
 

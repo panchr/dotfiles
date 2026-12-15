@@ -2,7 +2,7 @@
 id: dotfiles-wla
 status: closed
 deps: []
-links: [dot-bx12]
+links: [dot-bx12, dot-ivmv]
 created: 2026-02-25T12:27:42Z
 type: task
 priority: 1

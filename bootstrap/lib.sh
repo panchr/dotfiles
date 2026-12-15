@@ -1,9 +1,13 @@
-# lib.sh is sourced by init.sh, install-packages.sh and every component. It
-# locates the repository and names the platform being set up.
+# lib.sh is sourced by init.sh, install-packages.sh and every component's
+# setup.sh. It locates the repository and names the platform being set up.
 
 BOOTSTRAP_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
 # shellcheck disable=SC2034 # Used by the scripts that source this file.
 CONFIG_DIR=$(cd -- "$BOOTSTRAP_DIR/.." && pwd -P)
+# COMPONENTS_DIR holds one folder per component: its setup.sh, and the config
+# files that script links into place.
+# shellcheck disable=SC2034 # Used by the scripts that source this file.
+COMPONENTS_DIR="$CONFIG_DIR/components"
 
 # PLATFORM is macos on a Mac, and the distribution's ID (kali, ubuntu, ...) on
 # Linux. init.sh decides which of these it supports.

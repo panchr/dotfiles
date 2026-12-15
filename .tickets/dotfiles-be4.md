@@ -18,4 +18,4 @@ Add a slash command that bulk-reviews an entire codebase (or a specified directo
 5. Optionally create beads issues for findings above a configurable severity threshold (e.g. --beads=warnings creates issues for criticals and warnings)
 6. Support a --format flag for output (terminal summary, markdown file, or JSON)
 
-The slash command should follow the existing pattern in claude/commands/ with YAML frontmatter and staged workflow. It should respect the existing code-reviewer agent's review standards and comment bar.
+The slash command should follow the existing pattern in components/claude/commands/ with YAML frontmatter and staged workflow. It should respect the existing code-reviewer agent's review standards and comment bar.

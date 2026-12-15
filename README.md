@@ -10,6 +10,12 @@ curl -fsSL https://raw.githubusercontent.com/panchr/dotfiles/master/install.sh |
 
 This clones the repository to `~/projects/config/dotfiles` and runs `bootstrap/init.sh`, which installs packages and sets up configuration and Doom. To clone it elsewhere, set `DOTFILES_DIR` (`curl ... | DOTFILES_DIR=~/dotfiles bash`). In an existing clone, run `bootstrap/init.sh` directly.
 
+Configuration is symlinked into place, so pulling updates it, except when a file moves within the repository: re-run `bootstrap/init.sh` after such a pull to point the links at the new paths.
+
+## Layout
+
+Each tool is a component: a folder in `components/` holding its `setup.sh` and the configuration that script links into place, such as `components/ghostty/` with Ghostty's `config`. `bootstrap/init.sh` runs each platform's components in turn; one can also be re-run on its own, e.g. `components/tmux/setup.sh`.
+
 ### macOS preferences
 
 To configure macOS system preferences (keyboard mappings, Finder, Dock, menu bar, power management, etc.), run:

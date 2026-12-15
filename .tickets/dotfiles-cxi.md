@@ -19,4 +19,4 @@ Add a code-reviewer variant agent focused on architecture and design quality. Th
 
 For each finding, provide: the issue, why it matters for maintainability, and a concrete refactoring suggestion.
 
-Implementation: create a new agent definition in claude/agents/ following the existing pattern (YAML frontmatter, tools: Read/Grep/Glob/Bash). Create a corresponding slash command in claude/commands/ that invokes it. Should work across Go, Python, JS/TS codebases.
+Implementation: create a new agent definition in components/claude/agents/ following the existing pattern (YAML frontmatter, tools: Read/Grep/Glob/Bash). Create a corresponding slash command in components/claude/commands/ that invokes it. Should work across Go, Python, JS/TS codebases.

@@ -2,9 +2,13 @@
 #
 # init.sh sets up this machine: it installs the platform's packages with
 # install-packages.sh, then runs each of the platform's components, listed
-# below, from components/. A component can also be re-run on its own, e.g.
-# bootstrap/components/tmux.sh. SKIP_COMPONENTS (space-separated) leaves some
-# out, e.g. SKIP_COMPONENTS=doom for a quicker run.
+# below. A component is a folder in components/ holding its setup.sh and the
+# config files that script links into place. A component can also be re-run on
+# its own, e.g. components/tmux/setup.sh. SKIP_COMPONENTS (space-separated)
+# leaves some out, e.g. SKIP_COMPONENTS=doom for a quicker run.
+#
+# Every component is safe to re-run, and re-running init.sh after pulling
+# re-points the links at wherever the repository now keeps each file.
 #
 # Note the script may need to be run twice, once zshenv and zshrc are setup.
 
@@ -12,7 +16,7 @@ set -euxo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/lib.sh"
 
 # git stays last: on a fresh Mac it can fail until Homebrew's git is on PATH
-# (see components/git.sh), and nothing else should wait on it.
+# (see components/git/setup.sh), and nothing else should wait on it.
 case $PLATFORM in
 macos)
 	components=(zsh tmux btop ghostty claude opencode prefs-sync mise unrushed-io doom git)
@@ -35,5 +39,5 @@ for component in "${components[@]}"; do
 	if [[ " ${SKIP_COMPONENTS:-} " == *" $component "* ]]; then
 		continue
 	fi
-	"$BOOTSTRAP_DIR/components/$component.sh"
+	"$COMPONENTS_DIR/$component/setup.sh"
 done

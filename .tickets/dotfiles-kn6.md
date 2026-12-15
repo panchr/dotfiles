@@ -19,4 +19,4 @@ Add a slash command that analyzes a codebase to identify testing gaps. The comma
 6. Optionally create beads issues for the gaps (--beads flag), grouped logically (one issue per file or per module)
 7. Support filtering by language or directory
 
-Should follow the existing slash command pattern in claude/commands/ with YAML frontmatter and staged workflow.
+Should follow the existing slash command pattern in components/claude/commands/ with YAML frontmatter and staged workflow.
