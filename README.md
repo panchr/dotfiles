@@ -8,6 +8,12 @@ On a new machine (macOS, Kali or Ubuntu), run:
 curl -fsSL https://raw.githubusercontent.com/panchr/dotfiles/main/install.sh | bash
 ```
 
+A fresh Ubuntu install may not have curl, so use wget there instead:
+
+```bash
+wget -qO- https://raw.githubusercontent.com/panchr/dotfiles/main/install.sh | bash
+```
+
 This clones the repository to `~/projects/config/dotfiles` and runs `bootstrap/init.sh`, which installs packages and sets up configuration and Doom. To clone it elsewhere, set `DOTFILES_DIR` (`curl ... | DOTFILES_DIR=~/dotfiles bash`). In an existing clone, run `bootstrap/init.sh` directly.
 
 Configuration is symlinked into place, so pulling updates it, except when a file moves within the repository: re-run `bootstrap/init.sh` after such a pull to point the links at the new paths.
