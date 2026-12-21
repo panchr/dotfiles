@@ -71,7 +71,6 @@ kali)
 	;;
 ubuntu)
 	sudo add-apt-repository -y ppa:git-core/ppa
-	# sudo add-apt-repository -y ppa:kelleyk/emacs
 	sudo apt-get -y update
 
 	# bubblewrap and socat back Claude Code's sandbox, which settings.json turns
@@ -101,12 +100,12 @@ ubuntu)
 		bat \
 		btop \
 		bubblewrap \
+		emacs-nox \
 		jq \
 		socat \
 		tmux \
 		zsh
 
-	sudo bash "$BOOTSTRAP_DIR/install-emacs30-ubuntu.sh"
 	curl -fsSL https://mise.run | sh
 	;;
 *)

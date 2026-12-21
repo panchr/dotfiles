@@ -2,7 +2,7 @@
 
 ## Installation
 
-On a new machine (macOS, Kali or Ubuntu), run:
+On a new machine (macOS, Kali, or Ubuntu 26.04 or newer), run:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/panchr/dotfiles/main/install.sh | bash
