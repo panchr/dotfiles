@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Comment=Open a terminal window at login
+Exec=ptyxis --new-window
+Icon=org.gnome.Ptyxis
+X-GNOME-Autostart-enabled=true
