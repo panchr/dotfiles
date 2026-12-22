@@ -11,7 +11,7 @@ tags: [ubuntu, system-settings]
 ---
 # system-settings: apply settings.toml on Ubuntu
 
-Add components/system-settings/ubuntu.py beside macos.py. It should read the same settings.toml and apply it through gsettings (GNOME on Ubuntu Desktop), with the same check and apply commands. Then add system-settings to init.sh's ubuntu list, and give setup.sh a case for Ubuntu.
+Add components/system-settings/ubuntu.py beside macos.py. It should read the same settings.toml and apply it through gsettings (GNOME on Ubuntu Desktop), with the same check and apply commands. Then add system-settings to init.sh's ubuntu list, and give setup.sh a case for Ubuntu. Also add it to init.sh's desktop_components, so a server or headless VM, which has no GNOME session to configure, skips it.
 
 Like macos.py, it must map every key, or mark the key as having no equivalent (the counterpart of macos.py's NotOnMacOS), so that settings.toml stays the one source of truth. Most macOS-only keys need that mark, among them files.ds_store_on_external_volumes, windows.prefer_tabs, windows.tiled_margins, dock.minimize_into_app, spaces.reorder_by_use, devices.open_photos_on_connect, keyboard.press_and_hold_accents, keyboard.standard_function_keys (Fn lock lives in firmware on most PC laptops), text.* and menu_bar.input_menu.
 
