@@ -1,7 +1,7 @@
 #!/bin/bash
 #
-# Ghostty: its config, and on Kali the app itself. macOS gets the app from the
-# Brewfile, and Ubuntu from its apt list.
+# Ghostty: its config, on Kali the app itself, and on Ubuntu the user's default
+# terminal. macOS gets the app from the Brewfile, and Ubuntu from its apt list.
 
 set -euxo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/../../bootstrap/lib.sh"
@@ -30,3 +30,10 @@ fi
 # repository, instead of following it and linking inside the directory it names.
 mkdir -p ~/.config
 ln -s -f -n "$COMPONENTS_DIR/ghostty" ~/.config/ghostty
+
+# GNOME opens every terminal through xdg-terminal-exec: Ctrl+Alt+T, Nautilus,
+# and apps that run in one. It reads the user's list ahead of Ubuntu's, which
+# names Ptyxis.
+if [ "$PLATFORM" = ubuntu ]; then
+	ln -s -f "$COMPONENTS_DIR/ghostty/xdg-terminals.list" ~/.config/xdg-terminals.list
+fi
