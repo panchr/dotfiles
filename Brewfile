@@ -40,6 +40,9 @@ brew "teamookla/speedtest/speedtest"
 brew "ykman"
 cask "yubico-authenticator"
 
+# Passwords
+cask "bitwarden"
+
 # Git
 brew "gh"
 brew "git"
