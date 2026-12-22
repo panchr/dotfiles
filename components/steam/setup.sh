@@ -37,5 +37,14 @@ ubuntu)
 			sudo apt-get -y install "$package:i386"
 		fi
 	done
+
+	# Steam's first start links a steam.desktop of its own into
+	# ~/.local/share/applications. That copy hides the system's, and with it the
+	# steam:// handler the system's MIME cache records, since nothing builds a
+	# cache for that folder, so every steam:// link failed. A default in
+	# mimeapps.list names the app by its id, which holds whichever copy is found.
+	for scheme in steam steamlink; do
+		gio mime "x-scheme-handler/$scheme" steam.desktop
+	done
 	;;
 esac
