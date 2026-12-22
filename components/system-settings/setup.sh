@@ -93,5 +93,15 @@ ubuntu)
 
 	# Ubuntu's own Python, which has PyGObject for GSettings, as mise's has not.
 	/usr/bin/python3 "$COMPONENTS_DIR/system-settings/ubuntu.py" apply
+
+	# tmux runs each pane in its own scope under this user's systemd instance,
+	# which logind stops once the user's last login ends, closing every pane and
+	# then the tmux server. Lingering keeps that instance running from boot to
+	# shutdown, so panes and whatever they started outlive logging out of the
+	# desktop and of SSH alike.
+	user=$(id -un)
+	if [[ $(loginctl show-user "$user" --property=Linger --value 2>/dev/null) != yes ]]; then
+		sudo loginctl enable-linger "$user"
+	fi
 	;;
 esac
