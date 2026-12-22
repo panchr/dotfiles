@@ -19,7 +19,7 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/lib.sh"
 # (see components/git/setup.sh), and nothing else should wait on it.
 case $PLATFORM in
 macos)
-	components=(zsh tmux btop ghostty claude opencode prefs-sync mise unrushed-io steam doom git)
+	components=(zsh tmux btop ghostty claude opencode prefs-sync mise steam doom git)
 	;;
 kali)
 	components=(zsh tmux btop ghostty claude opencode ghidra-mcp qterminal natural-scrolling ssh-server doom git)
