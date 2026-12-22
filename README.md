@@ -22,15 +22,15 @@ Configuration is symlinked into place, so pulling updates it, except when a file
 
 Each tool is a component: a folder in `components/` holding its `setup.sh` and the configuration that script links into place, such as `components/ghostty/` with Ghostty's `config`. `bootstrap/init.sh` runs each platform's components in turn; one can also be re-run on its own, e.g. `components/tmux/setup.sh`. On Linux, the desktop apps (Ghostty, Steam and the like) are installed only where a desktop is, so a server or a headless VM gets the rest without them.
 
-### macOS preferences
+### System settings
 
-To configure macOS system preferences (keyboard mappings, Finder, Dock, menu bar, power management, etc.), run:
+System settings such as the keyboard, trackpad, Dock, menu bar and power live in `components/system-settings/settings.toml`. They are named for what they do, not for where a platform stores them, so the same file can drive every platform. `init.sh` applies them on macOS through `components/system-settings/macos.py`. That rewrites any setting that differs from the file, including one changed in System Settings since. To list those differences first and copy the ones worth keeping into `settings.toml`, run:
 
 ```bash
-sudo bootstrap/macos.sh
+components/system-settings/macos.py check
 ```
 
-This should be run after `init.sh`. A logout/reboot is required for keyboard modifier changes to take effect.
+Keyboard remapping takes effect at the next login.
 
 ### Install Homebrew formula
 

@@ -17,9 +17,10 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/lib.sh"
 
 # git stays last: on a fresh Mac it can fail until Homebrew's git is on PATH
 # (see components/git/setup.sh), and nothing else should wait on it.
+# system-settings follows mise, whose Python it runs.
 case $PLATFORM in
 macos)
-	components=(zsh tmux btop ghostty claude opencode prefs-sync mise steam doom git)
+	components=(zsh tmux btop ghostty claude opencode prefs-sync mise system-settings steam doom git)
 	;;
 kali)
 	components=(zsh tmux btop ghostty claude opencode ghidra-mcp qterminal natural-scrolling ssh-server doom git)

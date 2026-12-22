@@ -1,0 +1,148 @@
+# System settings for every platform, named for what they do rather than for
+# where a platform keeps them. Each platform's script (macos.py for macOS) maps
+# every key here onto its own preferences or marks it as having no equivalent
+# there, and refuses a key it has neither for, so a typo cannot pass silently.
+#
+# Some settings use scales that do not convert between platforms. Their value is
+# a table with one entry per platform, as with mouse.speed; a platform the table
+# leaves out keeps its own default.
+
+[appearance]
+dark_mode = true
+
+[keyboard]
+repeat_delay_ms = 225
+repeat_interval_ms = 30
+standard_function_keys = false
+# Holding a letter offers its accents instead of repeating it.
+press_and_hold_accents = true
+
+# The laptop's built-in keyboard, and on macOS alone. The Keychron's layout
+# lives in its firmware, in keyboard/ at the top of the repository.
+[keyboard.remap.macos]
+caps_lock = "right_control"
+left_control = "none"
+right_control = "none"
+
+# Keyboard shortcuts by what they do. A combination lists its modifiers (ctrl,
+# option, shift, cmd) and then its key, and false turns a shortcut off. Each
+# platform decides which of its own keys stands in for each modifier. macOS
+# builds some in, such as cmd+tab; they cannot change there, but are listed so
+# other platforms can match them.
+[shortcuts]
+switch_apps = "cmd+tab"
+next_window = "cmd+`"
+close_window = "cmd+w"
+minimize_window = "cmd+m"
+hide_app = "cmd+h"
+quit_app = "cmd+q"
+search = "cmd+space"
+screenshot = "shift+cmd+3"
+screenshot_to_clipboard = "ctrl+shift+cmd+3"
+screenshot_area = "shift+cmd+4"
+screenshot_area_to_clipboard = "ctrl+shift+cmd+4"
+screenshot_options = "shift+cmd+5"
+mission_control = "ctrl+up"
+app_windows = "ctrl+down"
+previous_space = "ctrl+left"
+next_space = "ctrl+right"
+show_desktop = "f11"
+# Ctrl-Space reaches Emacs instead of cycling input sources.
+previous_input_source = false
+next_input_source = false
+
+# Shortcuts for apps' menu items, by app ID and then the item's title.
+[shortcuts.app_menus.macos."com.google.Chrome"]
+"Enter Full Screen" = "ctrl+cmd+f"
+
+[text]
+auto_capitalize = false
+# A double space stays two spaces rather than becoming a period.
+auto_period = false
+spelling_correction = true
+smart_punctuation = true
+
+[mouse]
+speed = { macos = 0.6875 }
+
+[trackpad]
+speed = { macos = 1.0 }
+tap_to_click = true
+click_pressure = "light"
+
+[scrolling]
+natural = true
+bars = "when_scrolling"
+bar_click = "jump"
+
+[windows]
+title_bar_double_click = "minimize"
+prefer_tabs = "always"
+# Rectangle (components/prefs-sync) places windows, and the built-in tiling
+# would fight its drags.
+edge_tiling = false
+tiled_margins = false
+ask_to_keep_changes = true
+restore_on_relaunch = true
+
+[dock]
+position = "right"
+icon_size = 33
+autohide = false
+magnification = false
+minimize_effect = "scale"
+minimize_into_app = true
+launch_animation = true
+running_indicators = true
+show_recents = false
+
+[spaces]
+reorder_by_use = false
+group_windows_by_app = true
+
+[files]
+show_extensions = true
+path_bar = true
+status_bar = true
+view = "list"
+search_scope = "current_folder"
+new_window = "home"
+empty_trash_after_30_days = true
+drives_on_desktop = false
+# .DS_Store files would litter shared and removable drives for everyone else.
+ds_store_on_external_volumes = false
+
+[menu_bar]
+input_menu = false
+bluetooth = false
+sound = true
+user_switcher = false
+battery_percentage = true
+
+[clock]
+show_seconds = false
+show_date = true
+show_weekday = true
+
+[sound]
+alert = { macos = "Hero" }
+
+[lock_screen]
+# Seconds after the screen saver starts or the display sleeps, or false for no
+# password at all.
+require_password_after_seconds = 0
+
+[devices]
+open_photos_on_connect = false
+
+# A sleep time of 0 means never.
+[power]
+power_nap = false
+
+[power.battery]
+sleep_minutes = 5
+display_sleep_minutes = 5
+
+[power.charger]
+sleep_minutes = 0
+display_sleep_minutes = 10
