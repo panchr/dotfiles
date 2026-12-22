@@ -473,15 +473,26 @@ KEYBINDING_SCHEMAS = (
     TILING_ASSISTANT,
 )
 
+# The keys a Mac keyboard labels Mission Control (F3) and Launchpad (F4), which
+# macOS runs whatever its shortcuts say. Linux names them XF86LaunchA and
+# XF86LaunchB, and GNOME binds neither, so each joins the keybinding for the
+# nearest GNOME action. One that settings.toml gives no combination, as macOS
+# gives Launchpad none, holds only the key.
+LABELLED_KEYS = {
+    Key(SHELL_KEYS, "toggle-overview"): ("the Mission Control key", "XF86LaunchA"),
+    Key(SHELL_KEYS, "toggle-application-view"): ("the Launchpad key", "XF86LaunchB"),
+}
+
 
 def keybinding_changes(
     shortcuts: dict[Shortcut, list[tuple[str, Any]]], live: Live, through_toshy: bool
 ) -> list[tuple[str, Change]]:
-    """Sets each keybinding that settings.toml's shortcuts map onto, and takes
-    their combinations from any other keybinding holding them, as macOS gives a
-    combination one action. Through Toshy, GNOME binds each one's bound
-    combination; without it, the combination itself, with Super for cmd."""
-    bindings: dict[Key, list[tuple[str, Combo | bool]]] = {}
+    """Sets each keybinding that settings.toml's shortcuts or LABELLED_KEYS map
+    onto, and takes settings.toml's combinations from any other keybinding
+    holding them, as macOS gives a combination one action. Through Toshy, GNOME
+    binds each one's bound combination; without it, the combination itself,
+    with Super for cmd."""
+    bindings: dict[Key, list[tuple[str, Combo | str | bool]]] = {}
     for shortcut, entries in shortcuts.items():
         combos = [
             (name, False if value is False else gnome_combo(Combo.parse(value), through_toshy))
@@ -491,11 +502,13 @@ def keybinding_changes(
         if shortcut.backward:
             backward = Key(shortcut.key.schema, shortcut.backward)
             bindings.setdefault(backward, []).extend((name, combo and combo.with_shift()) for name, combo in combos)
+    for key, (name, accelerator) in LABELLED_KEYS.items():
+        bindings.setdefault(key, []).append((name, accelerator))
 
     owners: dict[Combo, tuple[str, Key]] = {}
     for key, combos in bindings.items():
         for name, combo in combos:
-            if not combo:
+            if not isinstance(combo, Combo):
                 continue
             owner, owner_key = owners.setdefault(combo, (name, key))
             if owner_key != key:
@@ -507,7 +520,7 @@ def keybinding_changes(
         want = list(dict.fromkeys(combo for _, combo in combos if combo))
         if Counter(parsed(have)) == Counter(want):
             continue
-        accelerators = [combo.accelerator() for combo in want]
+        accelerators = [combo if isinstance(combo, str) else combo.accelerator() for combo in want]
         names = ", ".join(dict.fromkeys(name for name, _ in combos))
         changes.append((names, Change(str(key), have, accelerators, partial(live.write, key, accelerators))))
     return changes

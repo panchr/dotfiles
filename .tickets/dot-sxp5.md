@@ -23,3 +23,7 @@ Code is in and checked: generated slices compile in a copy of Toshy_v26.12.2's d
 **2026-12-22T03:52:24Z**
 
 Installed on this desktop through setup.sh: Toshy_v26.12.2 runs and grabs the Keychron, ubuntu.py wrote both slices, and ubuntu.py check passes. Its only prompt left was the code acknowledging that the Xremap extension is not loaded yet, which Toshy has no flag for. Still to confirm after the next login: the extension loads and the keys behave as intended.
+
+**2026-12-22T05:53:03Z**
+
+The Keychron's labelled F3 (Mission Control) and F4 (Launchpad) keys did nothing: Linux names them XF86LaunchA and XF86LaunchB (KEY_SCALE and KEY_ALL_APPLICATIONS, which the Keychron declares), and GNOME bound neither. ubuntu.py's LABELLED_KEYS now adds them to toggle-overview and toggle-application-view, which drops GNOME's Super+A, as macOS gives Launchpad no shortcut. Applied, and check passes. Whether the Keychron's F3 really sends KEY_SCALE is not yet confirmed by a key press.
