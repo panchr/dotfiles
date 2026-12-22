@@ -17,7 +17,7 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/lib.sh"
 
 # git stays last: on a fresh Mac it can fail until Homebrew's git is on PATH
 # (see components/git/setup.sh), and nothing else should wait on it.
-# system-settings follows mise, whose Python it runs.
+# On macOS, system-settings follows mise, whose Python it runs.
 case $PLATFORM in
 macos)
 	components=(zsh tmux btop ghostty claude opencode prefs-sync mise system-settings steam doom git)
@@ -26,7 +26,7 @@ kali)
 	components=(zsh tmux btop ghostty claude opencode ghidra-mcp qterminal natural-scrolling ssh-server doom git)
 	;;
 ubuntu)
-	components=(zsh tmux btop ghostty terminal-autostart claude opencode steam doom git)
+	components=(zsh tmux btop ghostty terminal-autostart system-settings claude opencode steam doom git)
 	;;
 *)
 	echo "init.sh does not support this platform ($PLATFORM)." >&2
@@ -36,7 +36,7 @@ esac
 
 # These are for a graphical session, so a machine without one (a server, a
 # headless VM) leaves them out wherever the platform lists them.
-desktop_components=(ghostty qterminal natural-scrolling terminal-autostart steam)
+desktop_components=(ghostty qterminal natural-scrolling terminal-autostart system-settings steam)
 
 "$BOOTSTRAP_DIR/install-packages.sh"
 

@@ -1,7 +1,8 @@
 # System settings for every platform, named for what they do rather than for
-# where a platform keeps them. Each platform's script (macos.py for macOS) maps
-# every key here onto its own preferences or marks it as having no equivalent
-# there, and refuses a key it has neither for, so a typo cannot pass silently.
+# where a platform keeps them. Each platform's script (macos.py for macOS,
+# ubuntu.py for Ubuntu's GNOME desktop) maps every key here onto its own
+# preferences or marks it as having no equivalent there, and refuses a key it
+# has neither for, so a typo cannot pass silently.
 #
 # Some settings use scales that do not convert between platforms. Their value is
 # a table with one entry per platform, as with mouse.speed; a platform the table
@@ -16,6 +17,10 @@ repeat_interval_ms = 30
 standard_function_keys = false
 # Holding a letter offers its accents instead of repeating it.
 press_and_hold_accents = true
+# Keyboards whose Control, Option and Command sit where a Mac's do, by the name
+# Linux gives each (/proc/bus/input/devices lists them), such as the Keychron
+# in its Mac mode. Linux cannot tell; macOS learns it from the keyboard.
+mac_layout = ["Keychron  Keychron Link  Keyboard"]
 
 # The laptop's built-in keyboard, and on macOS alone. The Keychron's layout
 # lives in its firmware, in keyboard/ at the top of the repository.
@@ -36,6 +41,11 @@ close_window = "cmd+w"
 minimize_window = "cmd+m"
 hide_app = "cmd+h"
 quit_app = "cmd+q"
+# Moving the cursor a word at a time, which selects with Shift added, and
+# deleting the word before it.
+previous_word = "option+left"
+next_word = "option+right"
+delete_previous_word = "option+delete"
 search = "cmd+space"
 screenshot = "shift+cmd+3"
 screenshot_to_clipboard = "ctrl+shift+cmd+3"
@@ -78,8 +88,9 @@ bar_click = "jump"
 [windows]
 title_bar_double_click = "minimize"
 prefer_tabs = "always"
-# Rectangle (components/prefs-sync) places windows, and the built-in tiling
-# would fight its drags.
+# Rectangle (components/prefs-sync) places windows on macOS, as the Tiling
+# Assistant extension does on Ubuntu, and the built-in tiling would fight
+# their drags.
 edge_tiling = false
 tiled_margins = false
 ask_to_keep_changes = true

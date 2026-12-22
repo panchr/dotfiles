@@ -1,8 +1,8 @@
 ---
 id: dot-97qi
-status: open
+status: closed
 deps: []
-links: []
+links: [dot-exu3, dot-cfwo, dot-sxp5]
 created: 2026-12-22T01:57:42Z
 type: feature
 priority: 2
@@ -36,3 +36,10 @@ keyboard.remap is macOS-only by request (it is written as [keyboard.remap.macos]
 mouse.speed and trackpad.speed need ubuntu entries in their per-platform tables, since GNOME's speed runs from -1 to 1.
 
 Kali's components/natural-scrolling stays separate: it targets Xorg under Xfce, not GNOME.
+
+
+## Notes
+
+**2026-12-22T02:38:40Z**
+
+Added ubuntu.py, which applies settings.toml through GSettings on Ubuntu's own Python (PyGObject), with check and apply, and wired it into setup.sh and init.sh as a desktop component. Super stands in for cmd. A shortcut's GNOME keybinding is set to exactly its combinations, and each combination is taken from any other keybinding holding it (Super+M from the notification list, Shift+Super+3-5 from the dock, custom shortcuts too). windows.edge_tiling maps to mutter's own tiling only, as Ubuntu's Tiling Assistant plays Rectangle's part; GNOME has one screen-blank delay, so it takes the charger's. Ctrl+arrows and F11 stay bound as on the Mac, by the user's decision, though apps on Ubuntu lose them. Pointer speeds still need Ubuntu values (dot-exu3).

@@ -24,11 +24,14 @@ Each tool is a component: a folder in `components/` holding its `setup.sh` and t
 
 ### System settings
 
-System settings such as the keyboard, trackpad, Dock, menu bar and power live in `components/system-settings/settings.toml`. They are named for what they do, not for where a platform stores them, so the same file can drive every platform. `init.sh` applies them on macOS through `components/system-settings/macos.py`. That rewrites any setting that differs from the file, including one changed in System Settings since. To list those differences first and copy the ones worth keeping into `settings.toml`, run:
+System settings such as the keyboard, trackpad, Dock, menu bar and power live in `components/system-settings/settings.toml`. They are named for what they do, not for where a platform stores them, so the same file can drive every platform. `init.sh` applies them on macOS through `components/system-settings/macos.py`, and on Ubuntu's desktop through `components/system-settings/ubuntu.py`, which writes them to GNOME's settings. Either rewrites any setting that differs from the file, including one changed in Settings since. To list those differences first and copy the ones worth keeping into `settings.toml`, run:
 
 ```bash
 components/system-settings/macos.py check
+components/system-settings/ubuntu.py check
 ```
+
+On Ubuntu, a Mac keyboard works as on a Mac, Cmd+C and Option+← among them, through [Toshy](https://github.com/RedBearAK/toshy), which `setup.sh` installs; `ubuntu.py` writes its rules for the file's shortcuts. Toshy takes most keyboards for PC ones, so a keyboard whose Command and Option keys sit as on a Mac goes in `keyboard.mac_layout`. Toshy's installer needs `sudo`, asks you once to acknowledge that GNOME has not loaded its window extension yet, and needs a new login before Toshy works.
 
 Keyboard remapping takes effect at the next login.
 
