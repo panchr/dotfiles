@@ -106,6 +106,12 @@ ubuntu)
 		tmux \
 		zsh
 
+	# Ubuntu's archive has no Bitwarden: Bitwarden publishes its desktop app as
+	# a snap, which keeps itself up to date.
+	if ! snap list bitwarden &>/dev/null; then
+		sudo snap install bitwarden
+	fi
+
 	curl -fsSL https://mise.run | sh
 	;;
 *)
