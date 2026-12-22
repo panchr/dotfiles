@@ -19,13 +19,13 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/lib.sh"
 # (see components/git/setup.sh), and nothing else should wait on it.
 case $PLATFORM in
 macos)
-	components=(zsh tmux btop ghostty claude opencode prefs-sync mise unrushed-io doom git)
+	components=(zsh tmux btop ghostty claude opencode prefs-sync mise unrushed-io steam doom git)
 	;;
 kali)
 	components=(zsh tmux btop ghostty claude opencode ghidra-mcp qterminal natural-scrolling ssh-server doom git)
 	;;
 ubuntu)
-	components=(zsh tmux btop terminal-autostart claude opencode doom git)
+	components=(zsh tmux btop terminal-autostart claude opencode steam doom git)
 	;;
 *)
 	echo "init.sh does not support this platform ($PLATFORM)." >&2
