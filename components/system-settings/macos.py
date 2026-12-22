@@ -533,6 +533,7 @@ SETTINGS = {
         Pref(GLOBAL, "NSAutomaticQuoteSubstitutionEnabled"), Pref(GLOBAL, "NSAutomaticDashSubstitutionEnabled")
     ),
     "mouse.speed": Defaults(Pref(GLOBAL, "com.apple.mouse.scaling"), convert=real),
+    "mouse.listed_as_keyboards": NotOnMacOS(),
     "trackpad.speed": Defaults(Pref(GLOBAL, "com.apple.trackpad.scaling"), convert=real),
     "trackpad.tap_to_click": Defaults(Pref(TRACKPAD, "Clicking"), Pref(BLUETOOTH_TRACKPAD, "Clicking")),
     "trackpad.click_pressure": Defaults(

@@ -74,6 +74,11 @@ smart_punctuation = true
 
 [mouse]
 speed = { macos = 0.6875 }
+# Mice that Linux also lists as keyboards, for their extra buttons, by the name
+# it gives each (/proc/bus/input/devices lists them). Toshy leaves them to the
+# desktop, as macOS does, rather than taking them for keyboards and passing
+# every movement and scroll through itself.
+listed_as_keyboards = ["Logitech G502"]
 
 [trackpad]
 speed = { macos = 1.0 }

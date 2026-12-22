@@ -27,3 +27,7 @@ Installed on this desktop through setup.sh: Toshy_v26.12.2 runs and grabs the Ke
 **2026-12-22T05:53:03Z**
 
 The Keychron's labelled F3 (Mission Control) and F4 (Launchpad) keys did nothing: Linux names them XF86LaunchA and XF86LaunchB (KEY_SCALE and KEY_ALL_APPLICATIONS, which the Keychron declares), and GNOME bound neither. ubuntu.py's LABELLED_KEYS now adds them to toggle-overview and toggle-application-view, which drops GNOME's Super+A, as macOS gives Launchpad no shortcut. Applied, and check passes. Whether the Keychron's F3 really sends KEY_SCALE is not yet confirmed by a key press.
+
+**2026-12-22T06:28:49Z**
+
+Toshy grabbed the Logitech G502 too: it is one device that is both mouse and keyboard, so every movement and scroll went through Python. The log showed the kernel dropping G502 events that Toshy had not read in time, and Toshy's virtual device has no high-resolution wheel. The new mouse.listed_as_keyboards setting names such mice, and ubuntu.py writes a devices_api(ignore_devices=...) call into the kbtype_override slice, which replaces the empty one in Toshy's keymapper_api slice (checked against xwaykeyz's devices_api). Applied, and Toshy restarted. The user has logged in again since the install (a Wayland session from 22:04 local time) and GNOME now has the Xremap extension enabled, but the screen was locked during the check, so whether the extension goes ACTIVE, Toshy grabs only the Keychron, and the G502 scrolls naturally is still unconfirmed.

@@ -624,6 +624,7 @@ class Toshy:
         self.text: dict[str, tuple[str, Rule]] = {}
         self.terminal: dict[str, tuple[str, Rule]] = {}
         self.mac_layout: list[str] = []
+        self.not_keyboards: list[str] = []
 
     @property
     def installed(self) -> bool:
@@ -648,7 +649,7 @@ class Toshy:
             )
         text = self.path.read_text()
         slices = {
-            "keyboard.mac_layout": ("kbtype_override", self.keyboards()),
+            "keyboard.mac_layout, mouse.listed_as_keyboards": ("kbtype_override", self.devices()),
             "shortcuts": ("user_apps", self.keymaps()),
         }
         for name, (slice_name, want) in slices.items():
@@ -663,9 +664,15 @@ class Toshy:
                 )
                 yield name, change
 
-    def keyboards(self) -> str:
-        entries = "".join(f"    {name!r}: 'Apple',\n" for name in self.mac_layout)
-        return f"\n{self.HEADER}\nkeyboards_UserCustom_dct = {{\n{entries}}}\n\n"
+    def devices(self) -> str:
+        keyboards = "".join(f"    {name!r}: 'Apple',\n" for name in self.mac_layout)
+        body = f"\n{self.HEADER}\nkeyboards_UserCustom_dct = {{\n{keyboards}}}\n\n"
+        if not self.not_keyboards:
+            return body
+        # This replaces the devices_api call in Toshy's keymapper_api slice,
+        # which comes earlier and, as Toshy installs it, lists nothing.
+        ignored = "".join(f"        {name!r},\n" for name in self.not_keyboards)
+        return f"{body}devices_api(\n    ignore_devices = [\n{ignored}    ],\n)\n\n"
 
     def keymaps(self) -> str:
         gui = self.keymap("settings.toml in GUI apps", self.gui, "not ctx_app_is_terminal")
@@ -713,9 +720,23 @@ class MacLayout:
     and takes most keyboards, the Keychron among them, for PC ones."""
 
     def add(self, name: str, value: Any, toshy: Toshy) -> None:
-        if not isinstance(value, list) or not all(isinstance(keyboard, str) for keyboard in value):
-            raise SettingError("expected a list of keyboard names")
-        toshy.mac_layout = value
+        toshy.mac_layout = device_names(value)
+
+
+class ListedAsKeyboards:
+    """Mice that Linux also lists as keyboards, for their extra buttons, which
+    Toshy leaves to GNOME. Taken for keyboards, every movement and scroll
+    would pass through Toshy, which can fall behind a fast mouse and has no
+    high-resolution scrolling to pass on."""
+
+    def add(self, name: str, value: Any, toshy: Toshy) -> None:
+        toshy.not_keyboards = device_names(value)
+
+
+def device_names(value: Any) -> list[str]:
+    if not isinstance(value, list) or not all(isinstance(device, str) for device in value):
+        raise SettingError("expected a list of device names")
+    return value
 
 
 class TextShortcut:
@@ -829,6 +850,7 @@ SETTINGS = {
     "text.spelling_correction": NotOnUbuntu(),
     "text.smart_punctuation": NotOnUbuntu(),
     "mouse.speed": Gsetting(Key(MOUSE, "speed"), convert=pointer_speed),
+    "mouse.listed_as_keyboards": ListedAsKeyboards(),
     "trackpad.speed": Gsetting(Key(TOUCHPAD, "speed"), convert=pointer_speed),
     "trackpad.tap_to_click": Gsetting(Key(TOUCHPAD, "tap-to-click")),
     "trackpad.click_pressure": NotOnUbuntu(),
@@ -964,7 +986,7 @@ def find_changes(settings: list[tuple[str, Any]], live: Live) -> list[tuple[str,
             shortcuts.setdefault(entry, []).append((key, value))
             continue
         try:
-            if isinstance(entry, (MacLayout, TextShortcut)):
+            if isinstance(entry, (MacLayout, ListedAsKeyboards, TextShortcut)):
                 entry.add(key, value, toshy)
                 continue
             # Gathered whole before any is kept, so a setting skipped partway
