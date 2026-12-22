@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # Ghostty: its config, and on Kali the app itself. macOS gets the app from the
-# Brewfile.
+# Brewfile, and Ubuntu from its apt list.
 
 set -euxo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/../../bootstrap/lib.sh"

@@ -25,7 +25,7 @@ kali)
 	components=(zsh tmux btop ghostty claude opencode ghidra-mcp qterminal natural-scrolling ssh-server doom git)
 	;;
 ubuntu)
-	components=(zsh tmux btop terminal-autostart claude opencode steam doom git)
+	components=(zsh tmux btop ghostty terminal-autostart claude opencode steam doom git)
 	;;
 *)
 	echo "init.sh does not support this platform ($PLATFORM)." >&2
@@ -33,10 +33,17 @@ ubuntu)
 	;;
 esac
 
+# These are for a graphical session, so a machine without one (a server, a
+# headless VM) leaves them out wherever the platform lists them.
+desktop_components=(ghostty qterminal natural-scrolling terminal-autostart steam)
+
 "$BOOTSTRAP_DIR/install-packages.sh"
 
 for component in "${components[@]}"; do
 	if [[ " ${SKIP_COMPONENTS:-} " == *" $component "* ]]; then
+		continue
+	fi
+	if [[ " ${desktop_components[*]} " == *" $component "* ]] && ! has_desktop; then
 		continue
 	fi
 	"$COMPONENTS_DIR/$component/setup.sh"

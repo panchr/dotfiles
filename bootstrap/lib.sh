@@ -1,3 +1,5 @@
+# shellcheck shell=bash
+#
 # lib.sh is sourced by init.sh, install-packages.sh and every component's
 # setup.sh. It locates the repository and names the platform being set up.
 
@@ -29,6 +31,19 @@ require_platform() {
 	done
 	echo "$(basename "$0") only supports: $*" >&2
 	exit 1
+}
+
+# has_desktop succeeds where there is a graphical session to log in to: always
+# on a Mac, and on Linux wherever a desktop has installed a session for the
+# login screen to offer, which a server or a headless VM has not. It looks at
+# what is installed rather than at the current session, so it answers the same
+# over SSH.
+has_desktop() {
+	if [ "$PLATFORM" = macos ]; then
+		return 0
+	fi
+	compgen -G '/usr/share/wayland-sessions/*.desktop' >/dev/null ||
+		compgen -G '/usr/share/xsessions/*.desktop' >/dev/null
 }
 
 # link_files_into symlinks every regular file in directory $1 into directory $2.

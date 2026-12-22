@@ -20,7 +20,7 @@ Configuration is symlinked into place, so pulling updates it, except when a file
 
 ## Layout
 
-Each tool is a component: a folder in `components/` holding its `setup.sh` and the configuration that script links into place, such as `components/ghostty/` with Ghostty's `config`. `bootstrap/init.sh` runs each platform's components in turn; one can also be re-run on its own, e.g. `components/tmux/setup.sh`.
+Each tool is a component: a folder in `components/` holding its `setup.sh` and the configuration that script links into place, such as `components/ghostty/` with Ghostty's `config`. `bootstrap/init.sh` runs each platform's components in turn; one can also be re-run on its own, e.g. `components/tmux/setup.sh`. On Linux, the desktop apps (Ghostty, Steam and the like) are installed only where a desktop is, so a server or a headless VM gets the rest without them.
 
 ### macOS preferences
 

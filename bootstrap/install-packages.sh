@@ -106,10 +106,15 @@ ubuntu)
 		tmux \
 		zsh
 
-	# Ubuntu's archive has no Bitwarden: Bitwarden publishes its desktop app as
-	# a snap, which keeps itself up to date.
-	if ! snap list bitwarden &>/dev/null; then
-		sudo snap install bitwarden
+	# Desktop apps, only where there is a graphical session to run them in.
+	if has_desktop; then
+		sudo apt-get -y install ghostty
+
+		# Ubuntu's archive has no Bitwarden: Bitwarden publishes its desktop app
+		# as a snap, which keeps itself up to date.
+		if ! snap list bitwarden &>/dev/null; then
+			sudo snap install bitwarden
+		fi
 	fi
 
 	curl -fsSL https://mise.run | sh
