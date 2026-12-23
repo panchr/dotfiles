@@ -850,11 +850,12 @@ SETTINGS = {
     "text.spelling_correction": NotOnUbuntu(),
     "text.smart_punctuation": NotOnUbuntu(),
     "mouse.speed": Gsetting(Key(MOUSE, "speed"), convert=pointer_speed),
+    "mouse.natural_scrolling": Gsetting(Key(MOUSE, "natural-scroll")),
     "mouse.listed_as_keyboards": ListedAsKeyboards(),
     "trackpad.speed": Gsetting(Key(TOUCHPAD, "speed"), convert=pointer_speed),
+    "trackpad.natural_scrolling": Gsetting(Key(TOUCHPAD, "natural-scroll")),
     "trackpad.tap_to_click": Gsetting(Key(TOUCHPAD, "tap-to-click")),
     "trackpad.click_pressure": NotOnUbuntu(),
-    "scrolling.natural": Gsetting(Key(TOUCHPAD, "natural-scroll"), Key(MOUSE, "natural-scroll")),
     # GNOME's overlay scroll bars show only while scrolling or under the
     # pointer, which is also the nearest it has to macOS's automatic.
     "scrolling.bars": Gsetting(

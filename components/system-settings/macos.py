@@ -533,15 +533,17 @@ SETTINGS = {
         Pref(GLOBAL, "NSAutomaticQuoteSubstitutionEnabled"), Pref(GLOBAL, "NSAutomaticDashSubstitutionEnabled")
     ),
     "mouse.speed": Defaults(Pref(GLOBAL, "com.apple.mouse.scaling"), convert=real),
+    # macOS scrolls a mouse in whichever direction it scrolls the trackpad.
+    "mouse.natural_scrolling": NotOnMacOS(),
     "mouse.listed_as_keyboards": NotOnMacOS(),
     "trackpad.speed": Defaults(Pref(GLOBAL, "com.apple.trackpad.scaling"), convert=real),
+    "trackpad.natural_scrolling": Defaults(Pref(GLOBAL, "com.apple.swipescrolldirection")),
     "trackpad.tap_to_click": Defaults(Pref(TRACKPAD, "Clicking"), Pref(BLUETOOTH_TRACKPAD, "Clicking")),
     "trackpad.click_pressure": Defaults(
         Pref(TRACKPAD, "FirstClickThreshold"),
         Pref(TRACKPAD, "SecondClickThreshold"),
         convert=choice({"light": 0, "medium": 1, "firm": 2}),
     ),
-    "scrolling.natural": Defaults(Pref(GLOBAL, "com.apple.swipescrolldirection")),
     "scrolling.bars": Defaults(
         Pref(GLOBAL, "AppleShowScrollBars"),
         convert=choice({"automatic": "Automatic", "when_scrolling": "WhenScrolling", "always": "Always"}),
