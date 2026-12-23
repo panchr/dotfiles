@@ -97,6 +97,9 @@ brew "xcodegen"
 brew "podman"
 brew "podman-compose"
 
+# Games, streamed from the home server, where Moonshine serves them
+cask "moonlight"
+
 # Misc
 brew "awscli"
 brew "binwalk"
