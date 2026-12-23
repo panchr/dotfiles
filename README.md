@@ -31,7 +31,7 @@ components/system-settings/macos.py check
 components/system-settings/ubuntu.py check
 ```
 
-On Ubuntu, a Mac keyboard works as on a Mac, Cmd+C and Option+← among them, through [Toshy](https://github.com/RedBearAK/toshy), which `setup.sh` installs; `ubuntu.py` writes its rules for the file's shortcuts. Toshy takes most keyboards for PC ones, so a keyboard whose Command and Option keys sit as on a Mac goes in `keyboard.mac_layout`, and a mouse that Linux also lists as a keyboard goes in `mouse.listed_as_keyboards`, so that Toshy leaves it alone. GNOME has no setting for how far a mouse wheel scrolls, so for `mouse.scroll_speed` `ubuntu.py` runs `wheel_scale.py` as a user service, which stands a virtual twin in for each mouse with its wheel scaled. Toshy's installer needs `sudo`, asks you once to acknowledge that GNOME has not loaded its window extension yet, and needs a new login before Toshy works.
+On Ubuntu, a Mac keyboard works as on a Mac, Cmd+C and Option+← among them, through [Toshy](https://github.com/RedBearAK/toshy), which `setup.sh` installs; `ubuntu.py` writes its rules for the file's shortcuts. Toshy takes most keyboards for PC ones, so a keyboard whose Command and Option keys sit as on a Mac goes in `keyboard.mac_layout`, and a mouse that Linux also lists as a keyboard goes in `mouse.listed_as_keyboards`, so that Toshy leaves it alone. Toshy's installer needs `sudo`, asks you once to acknowledge that GNOME has not loaded its window extension yet, and needs a new login before Toshy works.
 
 Keyboard remapping takes effect at the next login.
 

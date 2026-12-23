@@ -533,7 +533,6 @@ SETTINGS = {
         Pref(GLOBAL, "NSAutomaticQuoteSubstitutionEnabled"), Pref(GLOBAL, "NSAutomaticDashSubstitutionEnabled")
     ),
     "mouse.speed": Defaults(Pref(GLOBAL, "com.apple.mouse.scaling"), convert=real),
-    "mouse.scroll_speed": Defaults(Pref(GLOBAL, "com.apple.scrollwheel.scaling"), convert=real),
     # macOS scrolls a mouse in whichever direction it scrolls the trackpad.
     "mouse.natural_scrolling": NotOnMacOS(),
     "mouse.listed_as_keyboards": NotOnMacOS(),
