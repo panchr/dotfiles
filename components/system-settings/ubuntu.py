@@ -17,6 +17,7 @@ Super, the key Linux sees for the Command key.
 
 import argparse
 import configparser
+import importlib.util
 import math
 import os
 import re
@@ -292,6 +293,65 @@ class RemovableMedia:
         if not member:
             return [content_type for content_type in content_types if content_type != self.content_type]
         return content_types if self.content_type in content_types else [*content_types, self.content_type]
+
+
+class ScrollSpeed:
+    """How far a mouse wheel scrolls, against GNOME's own distance, which
+    GNOME has no setting for. wheel_scale.py, beside this script, scales each
+    mouse's wheel on its way to GNOME, as a systemd user service whose unit
+    holds the factor; at 1 there is no service."""
+
+    UNIT = "dotfiles-wheel-scale.service"
+    SCRIPT = Path(__file__).resolve().with_name("wheel_scale.py")
+
+    def changes(self, value: Any, live: Live) -> Iterator[Change]:
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not value > 0:
+            raise SettingError(f"{value!r} is not a factor above 0, such as 0.75")
+        path = Path(GLib.get_user_config_dir(), "systemd", "user", self.UNIT)
+        have = path.read_text() if path.exists() else None
+        want = None if math.isclose(value, 1) else self.unit(value)
+        if have == want:
+            return
+        if want is not None and importlib.util.find_spec("evdev") is None:
+            raise Unavailable("python3-evdev is not installed; bootstrap/install-packages.sh installs it")
+        yield Change(
+            str(path),
+            Described("no service") if have is None else Described(f"{have.count(chr(10))} other lines"),
+            Described("no service") if want is None else Described(f"a service scaling by {value}"),
+            partial(self.write, path, want),
+        )
+
+    def unit(self, factor: float) -> str:
+        return (
+            "# Written by components/system-settings/ubuntu.py from settings.toml in\n"
+            "# the dotfiles, which rewrites it on every run: change settings.toml instead.\n"
+            "[Unit]\n"
+            "Description=Mouse wheels scaled for settings.toml's mouse.scroll_speed\n\n"
+            "[Service]\n"
+            f"ExecStart=/usr/bin/python3 {self.SCRIPT} {factor}\n"
+            "Restart=on-failure\n"
+            "RestartSec=2\n\n"
+            "[Install]\n"
+            "WantedBy=default.target\n"
+        )
+
+    def write(self, path: Path, unit: str | None) -> None:
+        if unit is None:
+            self.systemctl("disable", "--now", self.UNIT)
+            path.unlink()
+            self.systemctl("daemon-reload")
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(unit)
+        self.systemctl("daemon-reload")
+        self.systemctl("enable", self.UNIT)
+        self.systemctl("restart", self.UNIT)
+
+    @staticmethod
+    def systemctl(*arguments: str) -> None:
+        result = subprocess.run(["systemctl", "--user", *arguments], capture_output=True, text=True)
+        if result.returncode != 0:
+            raise WriteError(f"systemctl --user {' '.join(arguments)} failed: {result.stderr.strip()}")
 
 
 class GtkSetting:
@@ -851,6 +911,7 @@ SETTINGS = {
     "text.smart_punctuation": NotOnUbuntu(),
     "mouse.speed": Gsetting(Key(MOUSE, "speed"), convert=pointer_speed),
     "mouse.natural_scrolling": Gsetting(Key(MOUSE, "natural-scroll")),
+    "mouse.scroll_speed": ScrollSpeed(),
     "mouse.listed_as_keyboards": ListedAsKeyboards(),
     "trackpad.speed": Gsetting(Key(TOUCHPAD, "speed"), convert=pointer_speed),
     "trackpad.natural_scrolling": Gsetting(Key(TOUCHPAD, "natural-scroll")),

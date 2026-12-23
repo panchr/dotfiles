@@ -107,9 +107,10 @@ ubuntu)
 		zsh
 
 	# Desktop apps, only where there is a graphical session to run them in.
-	# python3-gi gives components/system-settings/ubuntu.py GSettings.
+	# python3-gi gives components/system-settings/ubuntu.py GSettings, and
+	# python3-evdev lets its wheel_scale.py stand in for mice.
 	if has_desktop; then
-		sudo apt-get -y install ghostty python3-gi
+		sudo apt-get -y install ghostty python3-gi python3-evdev
 
 		# Ubuntu's archive has no Bitwarden: Bitwarden publishes its desktop app
 		# as a snap, which keeps itself up to date.
