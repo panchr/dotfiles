@@ -56,6 +56,16 @@ et <server> tmux new -A -s main
 
 It logs in with the same keys and `~/.ssh/config` as `ssh`, then moves to its own port, TCP 2022. Options go before the server's name. It reads `ForwardAgent yes` from that config but not a `ForwardAgent` that names a socket, which it needs as `--forward-ssh-agent --ssh-socket <socket>` (`ssh <server>` passes it on). The server side is `components/eternal-terminal/`.
 
+### SSH keys behind Touch ID
+
+[Secretive](https://github.com/maxgoedjen/secretive) keeps SSH keys in the Mac's Secure Enclave and asks for Touch ID each time one is used. A server can have its `sudo` take one of those keys in place of your password, over SSH. `components/ssh/setup.sh` opens Secretive the first time, and the rest is by hand, once:
+
+1. In Secretive, install its agent when it offers to, then make an ECDSA-256 key that requires authentication. The newer ML-DSA kinds are no use to `sudo` yet.
+2. Give the server the key's public half, as one its `sudo` accepts.
+3. Name the server, as you type it after `ssh`, in `~/.ssh/touch-id-hosts`, one name to a line. SSH then forwards Secretive's agent to it, and no other agent, so for git over SSH there, add the key to GitHub too. For a server tagged `eternal`, `ssh <server>` passes it on to `et` too, but `et` typed by itself needs `--forward-ssh-agent --ssh-socket ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh`.
+
+A key never leaves the Mac that made it, so each Mac has its own.
+
 ### Install Homebrew formula
 
 When setting up a new Mac, you may want to install some common [Homebrew](https://brew.sh/) formulae. This will install Homebrew and some standard packages:

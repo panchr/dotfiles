@@ -47,6 +47,9 @@ cask "google-chrome"
 cask "bitwarden"
 brew "bitwarden-cli"
 
+# SSH keys behind Touch ID, in the Mac's Secure Enclave
+cask "secretive"
+
 # Git
 brew "gh"
 brew "git"
