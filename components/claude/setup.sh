@@ -11,6 +11,21 @@ if [ "$PLATFORM" != macos ] && [ ! -x ~/.local/bin/claude ]; then
 	curl -fsSL https://claude.ai/install.sh | bash
 fi
 
+# Ubuntu's AppArmor keeps unprivileged programs out of user namespaces. Its own
+# bwrap-userns-restrict profile lets bubblewrap make one but takes every
+# capability from what bubblewrap runs, so the sandbox's seccomp helper cannot
+# set up its nested namespace and every sandboxed command fails. Both profiles
+# are named bwrap and Ubuntu's file sorts after this one, so it is disabled, or
+# it would take over again at the next boot.
+userns_restriction=/proc/sys/kernel/apparmor_restrict_unprivileged_userns
+if [ -r "$userns_restriction" ] && [ "$(<"$userns_restriction")" = 1 ] &&
+	{ ! cmp -s "$COMPONENTS_DIR/claude/apparmor-bwrap" /etc/apparmor.d/bwrap ||
+		[ ! -L /etc/apparmor.d/disable/bwrap-userns-restrict ]; }; then
+	sudo install -m 0644 "$COMPONENTS_DIR/claude/apparmor-bwrap" /etc/apparmor.d/bwrap
+	sudo ln -s -f /etc/apparmor.d/bwrap-userns-restrict /etc/apparmor.d/disable/bwrap-userns-restrict
+	sudo apparmor_parser -r /etc/apparmor.d/bwrap
+fi
+
 mkdir -p ~/.claude
 ln -s -f "$COMPONENTS_DIR/claude/settings.json" ~/.claude/settings.json
 ln -s -f "$COMPONENTS_DIR/claude/CLAUDE.md" ~/.claude/CLAUDE.md

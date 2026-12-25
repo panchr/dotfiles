@@ -1,0 +1,10 @@
+# Lets bubblewrap, and what it runs, use user namespaces under Ubuntu's
+# restriction on them, as Claude Code's sandbox needs. From
+# https://code.claude.com/docs/en/sandbox-troubleshooting.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile bwrap /usr/bin/bwrap flags=(unconfined) {
+  userns,
+  include if exists <local/bwrap>
+}
