@@ -76,6 +76,7 @@ ubuntu)
 	# bubblewrap and socat back Claude Code's sandbox, which settings.json turns
 	# on.
 	sudo apt-get -y install \
+		awscli \
 		make \
 		build-essential \
 		libssl-dev \
