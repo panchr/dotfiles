@@ -47,6 +47,30 @@ install_gnome_extension() {
 	esac
 }
 
+# bind_toshy_to_desktop rewrites the units of Toshy's keymapper and session
+# monitor in the Toshy release at $1 to start with a desktop login and stop
+# when it ends. As released they start with this user's systemd instance,
+# which lingering (below) runs from boot and every SSH login reaches too. There
+# Toshy finds no desktop, exits and restarts every five seconds, and after a
+# logout it goes on remapping the keyboard for whoever logs in next. Toshy's
+# setup enables each unit by its [Install] section, which systemd reads only
+# from the unit file, not from a drop-in, so this edits the files themselves
+# before the installer copies them, and Toshy's later re-setups copy them as
+# edited. It fails if this release's units lack the lines it replaces.
+bind_toshy_to_desktop() {
+	local unit
+	for unit in "$1/systemd-user-service-units/toshy-config.service" "$1/systemd-user-service-units/toshy-session-monitor.service"; do
+		sed -i \
+			-e 's/^After=default\.target$/After=graphical-session.target\nPartOf=graphical-session.target\nRequisite=graphical-session.target/' \
+			-e 's/^WantedBy=default\.target$/WantedBy=graphical-session.target/' \
+			"$unit" || return 1
+		if ! grep -qx 'Requisite=graphical-session.target' "$unit" || ! grep -qx 'WantedBy=graphical-session.target' "$unit"; then
+			echo "system-settings: $unit no longer starts with default.target as this script expects" >&2
+			return 1
+		fi
+	done
+}
+
 case $PLATFORM in
 macos)
 	# macOS's own Python predates tomllib, so this uses the one mise pins.
@@ -83,8 +107,9 @@ ubuntu)
 		# on PATH, which should be Ubuntu's, not one mise may remove. It also
 		# adds ~/.local/bin to the shell's startup files when PATH lacks it, and
 		# those are the repository's own.
-		if PATH=/usr/bin:$HOME/.local/bin:$PATH /usr/bin/python3 "$toshy_source/setup_toshy.py" install \
-			--admin-capable yes --skip-update-check --skip-gnome-extensions; then
+		if bind_toshy_to_desktop "$toshy_source" &&
+			PATH=/usr/bin:$HOME/.local/bin:$PATH /usr/bin/python3 "$toshy_source/setup_toshy.py" install \
+				--admin-capable yes --skip-update-check --skip-gnome-extensions; then
 			echo "$toshy_release" >"$toshy_marker"
 		else
 			echo "system-settings: Toshy did not install; run this script again to retry." >&2
