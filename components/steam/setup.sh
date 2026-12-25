@@ -43,6 +43,14 @@ ubuntu)
 	# steam:// handler the system's MIME cache records, since nothing builds a
 	# cache for that folder, so every steam:// link failed. A default in
 	# mimeapps.list names the app by its id, which holds whichever copy is found.
+	# Once Steam's own install is deleted, its link points at nothing, and GLib
+	# gives up on the id there instead of falling back to the system's copy, so
+	# gio below fails and so does every steam:// link. Steam's next start makes
+	# the link again.
+	steam_link=~/.local/share/applications/steam.desktop
+	if [ -L "$steam_link" ] && [ ! -e "$steam_link" ]; then
+		rm -f "$steam_link"
+	fi
 	for scheme in steam steamlink; do
 		gio mime "x-scheme-handler/$scheme" steam.desktop
 	done
