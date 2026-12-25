@@ -1,0 +1,12 @@
+# SSH's client settings, included at the top of ~/.ssh/config by setup.sh.
+
+# A server named in ~/.ssh/touch-id-hosts, one name to a line as it is typed
+# after ssh, can ask Secretive's keys to sign, each use behind Touch ID, so its
+# sudo can take one in place of a password. Only Secretive's agent is forwarded
+# there, never one whose keys sign without asking. The list is this Mac's own,
+# so no server is named here.
+Match exec "test -S ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh && grep -qxF -- '%n' ~/.ssh/touch-id-hosts 2>/dev/null"
+	ForwardAgent ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh
+
+# Back to every host, for what follows the Include.
+Match all
