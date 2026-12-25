@@ -43,6 +43,9 @@ cask "yubico-authenticator"
 # Passwords
 cask "bitwarden"
 
+# SSH keys behind Touch ID, in the Mac's Secure Enclave
+cask "secretive"
+
 # Git
 brew "gh"
 brew "git"

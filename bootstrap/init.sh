@@ -20,7 +20,7 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/lib.sh"
 # On macOS, system-settings follows mise, whose Python it runs.
 case $PLATFORM in
 macos)
-	components=(zsh tmux btop ghostty claude opencode prefs-sync mise system-settings steam doom git)
+	components=(zsh tmux btop ghostty claude opencode prefs-sync mise system-settings steam ssh doom git)
 	;;
 kali)
 	components=(zsh tmux btop ghostty claude opencode ghidra-mcp qterminal natural-scrolling ssh-server doom git)
