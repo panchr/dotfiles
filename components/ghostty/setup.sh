@@ -26,10 +26,22 @@ if [ "$PLATFORM" = kali ] && ! command -v ghostty >/dev/null; then
 	rm -f "$deb"
 fi
 
-# -n replaces an existing link, even one left dangling by a move in the
-# repository, instead of following it and linking inside the directory it names.
-mkdir -p ~/.config
-ln -s -f -n "$COMPONENTS_DIR/ghostty" ~/.config/ghostty
+# ~/.config/ghostty holds links to single files, not a link to this directory,
+# so that config-platform, which differs between machines, stays out of the
+# repository. A link to the whole directory, as older runs made, is replaced
+# first, or the links below would land in the repository itself.
+if [ -L ~/.config/ghostty ]; then
+	rm -f ~/.config/ghostty
+fi
+mkdir -p ~/.config/ghostty
+ln -s -f "$COMPONENTS_DIR/ghostty/config" "$COMPONENTS_DIR/ghostty/Ghostty.icns" ~/.config/ghostty/
+
+# config loads config-platform, if it exists, for this platform's own settings.
+if [ -f "$COMPONENTS_DIR/ghostty/config-$PLATFORM" ]; then
+	ln -s -f "$COMPONENTS_DIR/ghostty/config-$PLATFORM" ~/.config/ghostty/config-platform
+else
+	rm -f ~/.config/ghostty/config-platform
+fi
 
 # GNOME opens every terminal through xdg-terminal-exec: Ctrl+Alt+T, Nautilus,
 # and apps that run in one. It reads the user's list ahead of Ubuntu's, which

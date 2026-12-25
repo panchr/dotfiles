@@ -33,3 +33,9 @@ auto-update = check
 
 ### Keybindings ###
 keybind = super+i=prompt_surface_title
+
+# Ghostty has no per-OS settings of its own, so setup.sh links this platform's
+# config-<platform> file, such as config-ubuntu, in beside this one as
+# config-platform. Ghostty loads it after this whole file, so its settings win
+# over the ones above.
+config-file = ?config-platform
