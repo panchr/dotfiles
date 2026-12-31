@@ -37,6 +37,9 @@ brew "aria2"
 brew "ykman"
 cask "yubico-authenticator"
 
+# Browser
+cask "google-chrome"
+
 # Passwords
 cask "bitwarden"
 

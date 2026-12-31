@@ -117,6 +117,15 @@ ubuntu)
 		if ! snap list bitwarden &>/dev/null; then
 			sudo snap install bitwarden
 		fi
+
+		# Nor does it have Chrome. Google's package adds Google's own apt
+		# repository as it installs, so apt upgrades Chrome from then on.
+		if [[ $(dpkg-query --show --showformat='${db:Status-Status}' google-chrome-stable 2>/dev/null) != installed ]]; then
+			chrome_deb=$(mktemp --suffix=.deb)
+			curl -fsSL -o "$chrome_deb" "https://dl.google.com/linux/direct/google-chrome-stable_current_$(dpkg --print-architecture).deb"
+			sudo apt-get -y install "$chrome_deb"
+			rm -f "$chrome_deb"
+		fi
 	fi
 
 	curl -fsSL https://mise.run | sh
