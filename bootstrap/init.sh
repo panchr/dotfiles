@@ -26,7 +26,7 @@ kali)
 	components=(zsh tmux btop ghostty claude opencode ghidra-mcp qterminal natural-scrolling ssh-server doom git)
 	;;
 ubuntu)
-	components=(zsh tmux btop ghostty terminal-autostart system-settings claude opencode steam doom git)
+	components=(zsh tmux btop ghostty terminal-autostart system-settings claude opencode mise steam doom git)
 	;;
 *)
 	echo "init.sh does not support this platform ($PLATFORM)." >&2
