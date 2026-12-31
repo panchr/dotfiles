@@ -33,9 +33,6 @@ brew "asciinema"
 brew "hyperfine"
 brew "aria2"
 
-tap "teamookla/speedtest", trusted: true
-brew "teamookla/speedtest/speedtest"
-
 # YubiKey
 brew "ykman"
 cask "yubico-authenticator"

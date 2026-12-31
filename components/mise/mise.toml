@@ -11,6 +11,7 @@ uv = "0.9.24"
 
 # Other tools
 git-lfs = "3.8.1"
+"github:kavehtehrani/cloudflare-speed-cli" = "1.1.1"
 
 # tk (wedow/ticket), the issue tracker: one bash script, with tickets as
 # markdown files in .tickets/. It publishes no release assets, so mise fetches
