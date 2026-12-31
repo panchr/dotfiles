@@ -20,13 +20,13 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/lib.sh"
 # On macOS, system-settings follows mise, whose Python it runs.
 case $PLATFORM in
 macos)
-	components=(zsh tmux btop ghostty claude opencode prefs-sync mise system-settings steam doom git)
+	components=(src-link zsh tmux btop ghostty claude opencode prefs-sync mise system-settings steam doom git)
 	;;
 kali)
 	components=(zsh tmux btop ghostty claude opencode ghidra-mcp qterminal natural-scrolling ssh-server doom git)
 	;;
 ubuntu)
-	components=(zsh tmux btop ghostty terminal-autostart system-settings claude opencode mise steam doom git)
+	components=(src-link zsh tmux btop ghostty terminal-autostart system-settings claude opencode mise steam doom git)
 	;;
 *)
 	echo "init.sh does not support this platform ($PLATFORM)." >&2
