@@ -43,8 +43,9 @@ cask "yubico-authenticator"
 # Browser
 cask "google-chrome"
 
-# Passwords
+# Passwords: the app, and bw, its command line
 cask "bitwarden"
+brew "bitwarden-cli"
 
 # Git
 brew "gh"

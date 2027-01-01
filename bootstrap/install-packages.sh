@@ -108,6 +108,12 @@ ubuntu)
 		tmux \
 		zsh
 
+	# bw, Bitwarden's command line, on a server too. Like the desktop app below,
+	# it isn't in Ubuntu's archive, and Bitwarden's snap keeps itself up to date.
+	if ! snap list bw &>/dev/null; then
+		sudo snap install bw
+	fi
+
 	# Desktop apps, only where there is a graphical session to run them in.
 	# python3-gi gives components/system-settings/ubuntu.py GSettings.
 	if has_desktop; then
