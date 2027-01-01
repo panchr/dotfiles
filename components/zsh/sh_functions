@@ -27,7 +27,7 @@ img() {
 }
 
 ssh() {
-    # Open a host that ~/.ssh/config gives `Tag et` with Eternal Terminal, so
+    # Open a host that ~/.ssh/config gives `Tag eternal` with Eternal Terminal, so
     # its session survives a closed laptop. That is only for `ssh <host>` typed
     # at a terminal. With an option or a command, in a pipe, or started by
     # another program, such as git, it is ssh itself, as is `command ssh`.
@@ -35,7 +35,7 @@ ssh() {
         local key value tagged agent=()
         while read -r key value; do
             case "$key $value" in
-            "tag et") tagged=1 ;;
+            "tag eternal") tagged=1 ;;
             # et ignores a ForwardAgent that names a socket unless it is told.
             "forwardagent /"*) agent=(--forward-ssh-agent --ssh-socket "$value") ;;
             esac

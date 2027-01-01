@@ -43,7 +43,7 @@ An SSH session ends when the laptop sleeps or changes network. One opened with `
 
 ```
 Host <server>
-  Tag et
+  Tag eternal
 ```
 
 That is a function in `components/zsh/sh_functions`, for `ssh` and a server's name typed at a prompt. With an option or a command it is still plain SSH, as it is for git, scp and rsync, and `command ssh <server>` always is. `Tag` needs OpenSSH 9.4, and an older `ssh` refuses the whole file.
