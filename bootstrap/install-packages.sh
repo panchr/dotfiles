@@ -126,6 +126,16 @@ ubuntu)
 			sudo apt-get -y install "$chrome_deb"
 			rm -f "$chrome_deb"
 		fi
+
+		# Nor Claude's desktop app, which comes from Anthropic's apt repository.
+		# The app does not update itself on Linux, so apt upgrades it from there.
+		if [[ $(dpkg-query --show --showformat='${db:Status-Status}' claude-desktop 2>/dev/null) != installed ]]; then
+			sudo curl -fsSLo /usr/share/keyrings/claude-desktop-archive-keyring.asc https://downloads.claude.ai/claude-desktop/key.asc
+			echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/claude-desktop-archive-keyring.asc] https://downloads.claude.ai/claude-desktop/apt/stable stable main" |
+				sudo tee /etc/apt/sources.list.d/claude-desktop.list >/dev/null
+			sudo apt-get -y update
+			sudo apt-get -y install claude-desktop
+		fi
 	fi
 
 	curl -fsSL https://mise.run | sh
