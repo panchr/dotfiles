@@ -37,6 +37,16 @@ Keyboard remapping takes effect at the next login.
 
 `setup.sh` also turns on lingering for you (`loginctl enable-linger`), so your systemd user instance runs from boot whether or not you are logged in. tmux runs its panes there, so they survive logging out of the desktop and of SSH, though not a reboot.
 
+### Eternal Terminal
+
+An SSH session ends when the laptop sleeps or changes network. One opened with `et` picks up where it was, from a Mac to an Ubuntu server that are both set up from here:
+
+```bash
+et <server> tmux new -A -s main
+```
+
+It logs in with the same keys and `~/.ssh/config` as `ssh`, then moves to its own port, TCP 2022. Options go before the server's name. It reads `ForwardAgent yes` from that config but not a `ForwardAgent` that names a socket, which it needs as `--forward-ssh-agent --ssh-socket <socket>`. The server side is `components/eternal-terminal/`.
+
 ### Install Homebrew formula
 
 When setting up a new Mac, you may want to install some common [Homebrew](https://brew.sh/) formulae. This will install Homebrew and some standard packages:

@@ -1,6 +1,9 @@
 # Terminal
 brew "zsh"
 brew "tmux"
+# Eternal Terminal: `et <server>` is an SSH session that picks up by itself after
+# the Mac sleeps or changes network. components/eternal-terminal is its server.
+brew "et"
 cask "ghostty"
 
 # Window management
