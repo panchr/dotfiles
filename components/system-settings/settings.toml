@@ -73,7 +73,7 @@ spelling_correction = true
 smart_punctuation = true
 
 [mouse]
-speed = { macos = 0.6875 }
+speed = { macos = 0.6875, ubuntu = -0.5 }
 # The wheel scrolls the classic way, down the page as it rolls toward you, while
 # the trackpad scrolls naturally. macOS has one direction for both, so there a
 # mouse follows trackpad.natural_scrolling.
