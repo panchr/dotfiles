@@ -15,3 +15,9 @@ if [ ! -d ~/.tmux/plugins/tpm ]; then
 	~/.tmux/plugins/tpm/bin/install_plugins
 fi
 ~/.tmux/plugins/tpm/bin/clean_plugins
+
+# A running tmux keeps the config it started with. Reloading leaves its sessions
+# open, and a failed reload shouldn't stop init.sh before the other components.
+if tmux has-session 2>/dev/null; then
+	tmux source-file ~/.tmux.conf || echo "tmux: couldn't reload ~/.tmux.conf" >&2
+fi
