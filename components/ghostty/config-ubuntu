@@ -1,1 +1,9 @@
 font-size = 10
+
+# The "Copied to clipboard" toast pops up over the terminal on every copy.
+app-notifications = no-clipboard-copy
+
+# Ghostty's GTK build multiplies mouse wheel ticks by the display scale (1.5
+# on this 4K monitor), so the shared multiplier of 4 became 6 lines per notch.
+# 4 / 1.5 brings a notch back to 4 lines. Revisit if the display scale changes.
+mouse-scroll-multiplier = discrete:2.6667
