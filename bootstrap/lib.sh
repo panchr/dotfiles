@@ -20,6 +20,15 @@ elif [ -r /etc/os-release ]; then
 	PLATFORM=$(. /etc/os-release && echo "${ID:-unknown}")
 fi
 
+# Only a terminal opened after Homebrew was installed has it on PATH, so the run
+# that installs it on a new Mac would find neither brew nor what it installs,
+# such as mise. First, as in zshenv, so that its git is the one used: Apple's
+# can be too old for components/git/setup.sh. An Intel Mac has Homebrew in
+# /usr/local/bin, which is on PATH already.
+if [ "$PLATFORM" = macos ]; then
+	PATH=/opt/homebrew/bin:$PATH
+fi
+
 # require_platform exits unless this machine is one of the given platforms, for
 # components that only make sense there.
 require_platform() {

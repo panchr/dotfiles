@@ -2,9 +2,6 @@
 #
 # git: includes the repository's gitconfig (and riff's diffconfig, when riff is
 # installed) from the global config.
-#
-# TODO(rushy_panchal): This fails when PATH does not properly point to Homebrew, because it
-# relies on a newer version of Git than MacOS installs.
 
 set -euxo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/../../bootstrap/lib.sh"

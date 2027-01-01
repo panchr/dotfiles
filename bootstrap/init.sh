@@ -9,14 +9,10 @@
 #
 # Every component is safe to re-run, and re-running init.sh after pulling
 # re-points the links at wherever the repository now keeps each file.
-#
-# Note the script may need to be run twice, once zshenv and zshrc are setup.
 
 set -euxo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/lib.sh"
 
-# git stays last: on a fresh Mac it can fail until Homebrew's git is on PATH
-# (see components/git/setup.sh), and nothing else should wait on it.
 # On macOS, system-settings follows mise, whose Python it runs.
 case $PLATFORM in
 macos)
