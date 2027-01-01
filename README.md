@@ -39,13 +39,22 @@ Keyboard remapping takes effect at the next login.
 
 ### Eternal Terminal
 
-An SSH session ends when the laptop sleeps or changes network. One opened with `et` picks up where it was, from a Mac to an Ubuntu server that are both set up from here:
+An SSH session ends when the laptop sleeps or changes network. One opened with `et` picks up where it was, from a Mac to an Ubuntu server that are both set up from here. Tag the server in `~/.ssh/config`, and `ssh <server>` opens it with `et`:
+
+```
+Host <server>
+  Tag et
+```
+
+That is a function in `components/zsh/sh_functions`, for `ssh` and a server's name typed at a prompt. With an option or a command it is still plain SSH, as it is for git, scp and rsync, and `command ssh <server>` always is. `Tag` needs OpenSSH 9.4, and an older `ssh` refuses the whole file.
+
+`et` itself can also start a command, such as a tmux session to come back to:
 
 ```bash
 et <server> tmux new -A -s main
 ```
 
-It logs in with the same keys and `~/.ssh/config` as `ssh`, then moves to its own port, TCP 2022. Options go before the server's name. It reads `ForwardAgent yes` from that config but not a `ForwardAgent` that names a socket, which it needs as `--forward-ssh-agent --ssh-socket <socket>`. The server side is `components/eternal-terminal/`.
+It logs in with the same keys and `~/.ssh/config` as `ssh`, then moves to its own port, TCP 2022. Options go before the server's name. It reads `ForwardAgent yes` from that config but not a `ForwardAgent` that names a socket, which it needs as `--forward-ssh-agent --ssh-socket <socket>` (`ssh <server>` passes it on). The server side is `components/eternal-terminal/`.
 
 ### Install Homebrew formula
 

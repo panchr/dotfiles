@@ -26,6 +26,28 @@ img() {
     chafa -f kitty "${passthrough[@]}" -- "$1"
 }
 
+ssh() {
+    # Open a host that ~/.ssh/config gives `Tag et` with Eternal Terminal, so
+    # its session survives a closed laptop. That is only for `ssh <host>` typed
+    # at a terminal. With an option or a command, in a pipe, or started by
+    # another program, such as git, it is ssh itself, as is `command ssh`.
+    if [[ $# -eq 1 && "$1" != -* && "$1" != *:* && -t 0 && -t 1 ]] && command -v et >/dev/null; then
+        local key value tagged agent=()
+        while read -r key value; do
+            case "$key $value" in
+            "tag et") tagged=1 ;;
+            # et ignores a ForwardAgent that names a socket unless it is told.
+            "forwardagent /"*) agent=(--forward-ssh-agent --ssh-socket "$value") ;;
+            esac
+        done < <(command ssh -G "$1" 2>/dev/null)
+        if [[ -n "$tagged" ]]; then
+            et "${agent[@]}" "$1"
+            return
+        fi
+    fi
+    command ssh "$@"
+}
+
 help() {
     if command -v bat >/dev/null; then
         "$@" --help 2>&1 | bat --plain --language=help
