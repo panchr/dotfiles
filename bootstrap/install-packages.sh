@@ -74,7 +74,7 @@ ubuntu)
 	sudo apt-get -y update
 
 	# bubblewrap and socat back Claude Code's sandbox, which settings.json turns
-	# on.
+	# on. chafa draws the images for img, in components/zsh/sh_functions.
 	sudo apt-get -y install \
 		awscli \
 		make \
@@ -101,6 +101,7 @@ ubuntu)
 		bat \
 		btop \
 		bubblewrap \
+		chafa \
 		emacs-nox \
 		jq \
 		socat \

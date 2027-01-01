@@ -6,6 +6,26 @@ view_file() {
     emacsclient --alternate-editor='' --create-frame -nw --eval "(view-file \"$1\")"
 }
 
+img() {
+    # Show an image in the terminal, which must support the Kitty graphics
+    # protocol.
+    if [[ $# -ne 1 ]]; then
+        echo "usage: img <file>" >&2
+        return 2
+    fi
+    if ! command -v chafa >/dev/null; then
+        echo "img: chafa is not installed" >&2
+        return 1
+    fi
+
+    # tmux only forwards graphics sequences that are wrapped for passthrough.
+    local passthrough=()
+    if [[ -n "$TMUX" ]]; then
+        passthrough=(--passthrough tmux)
+    fi
+    chafa -f kitty "${passthrough[@]}" -- "$1"
+}
+
 help() {
     if command -v bat >/dev/null; then
         "$@" --help 2>&1 | bat --plain --language=help
