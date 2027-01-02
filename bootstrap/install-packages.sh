@@ -105,6 +105,7 @@ ubuntu)
 		chafa \
 		emacs-nox \
 		f3d \
+		fd-find \
 		jq \
 		socat \
 		tmux \

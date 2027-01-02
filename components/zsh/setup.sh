@@ -22,6 +22,11 @@ if [ "$PLATFORM" != macos ]; then
 		mkdir -p ~/.local/bin
 		ln -s -f /usr/bin/batcat ~/.local/bin/bat
 	fi
+	# fd has the same problem: there it's fdfind.
+	if [ -x /usr/bin/fdfind ]; then
+		mkdir -p ~/.local/bin
+		ln -s -f /usr/bin/fdfind ~/.local/bin/fd
+	fi
 fi
 
 # Distributions such as Kali ship their own ~/.zshrc; keep it aside rather
