@@ -15,6 +15,7 @@ cask "panchr/tap/espresso"
 
 # Terminal utilities
 brew "tree"
+brew "yazi"
 brew "vnstat"
 brew "telnet"
 brew "watch"

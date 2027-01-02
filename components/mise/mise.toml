@@ -12,8 +12,8 @@ uv = "0.9.24"
 # Other tools
 git-lfs = "3.8.1"
 "github:kavehtehrani/cloudflare-speed-cli" = "1.1.1"
-# Browses files, with image previews, on the Ubuntu server over SSH. Ubuntu has
-# no package for it, and the Mac has no need of it.
+# Browses files, with image previews. Ubuntu has no package for it, and the Mac
+# gets it from the Brewfile.
 yazi = { version = "26.9.1", os = ["linux"] }
 
 # tk (wedow/ticket), the issue tracker: one bash script, with tickets as
