@@ -108,6 +108,7 @@ ubuntu)
 		jq \
 		socat \
 		tmux \
+		tree \
 		xvfb \
 		zsh
 
