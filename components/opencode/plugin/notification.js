@@ -1,42 +1,65 @@
-export const NotificationPlugin = async ({ $, directory, client }) => {
-  const projectDir = directory ?? "unknown";
-  const sessionMeta = new Map();
+import { execFile } from "node:child_process";
 
-  const track = (session) => {
-    if (!session) return;
-    sessionMeta.set(session.id, { subagent: Boolean(session.parentID) });
-  };
+// The callback takes the error when noti is missing, which would otherwise
+// bring down OpenCode's server.
+const notify = (message) =>
+  execFile("noti", ["--title", "opencode", "--message", message], () => {});
 
-  const isSubagent = async (sessionID) => {
-    const cached = sessionMeta.get(sessionID);
-    if (cached) return cached.subagent;
-    const response = await client.session
-      .get({ path: { id: sessionID } })
-      .catch(() => undefined);
-    const subagent = Boolean(response?.data?.parentID);
-    sessionMeta.set(sessionID, { subagent });
-    return subagent;
-  };
+export default {
+  id: "dotfiles.notification",
+  setup: (ctx) => {
+    const projectDir = ctx.location.directory;
+    const controller = new AbortController();
+    // Each running session and its parent. Subagents run in the background, so
+    // a session goes idle while it still waits for them, not for the user.
+    const running = new Map();
 
-  return {
-    event: async ({ event }) => {
-      if (event.type === "session.created") track(event.properties.info);
-      if (event.type === "session.updated") track(event.properties.info);
-      if (event.type === "session.deleted")
-        sessionMeta.delete(event.properties.info.id);
+    const handle = async ({ type, data: { sessionID } }) => {
+      const session = await ctx.session
+        .get({ sessionID })
+        .catch(() => undefined);
+      // One server runs every project, and each project's copy of this plugin
+      // hears all of their events.
+      if (session?.location.directory !== projectDir) return;
 
-      if (event.type === "session.idle") {
+      if (type === "session.execution.started") {
+        running.set(sessionID, session.parentID);
+        return;
+      }
+      if (type === "permission.asked") {
+        notify(`Waiting for permission... (${projectDir})`);
+        return;
+      }
+
+      running.delete(sessionID);
+      if (type === "session.execution.failed") {
+        notify(`Session error (${projectDir})`);
+      }
+      if (type === "session.execution.succeeded") {
         // Only notify for primary sessions, not subagents.
-        const subagent = await isSubagent(event.properties.sessionID);
-        if (subagent) return;
-        await $`noti --title "opencode" --message "Waiting for user... (${projectDir})"`;
+        if (session.parentID) return;
+        if ([...running.values()].includes(sessionID)) return;
+        notify(`Waiting for user... (${projectDir})`);
       }
-      if (event.type === "session.error") {
-        await $`noti --title "opencode" --message "Session error (${projectDir})"`;
-      }
-      if (event.type === "permission.updated") {
-        await $`noti --title "opencode" --message "Waiting for permission... (${projectDir})"`;
-      }
-    },
-  };
+    };
+
+    const listen = async () => {
+      const events = ctx.event.subscribe({
+        types: [
+          "session.execution.started",
+          "session.execution.succeeded",
+          "session.execution.failed",
+          "session.execution.interrupted",
+          "permission.asked",
+        ],
+        signal: controller.signal,
+      });
+      for await (const event of events) await handle(event);
+    };
+    listen().catch((error) => {
+      if (!controller.signal.aborted) console.error("notification:", error);
+    });
+
+    return () => controller.abort();
+  },
 };
