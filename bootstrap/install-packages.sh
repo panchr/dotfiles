@@ -74,7 +74,8 @@ ubuntu)
 	sudo apt-get -y update
 
 	# bubblewrap and socat back Claude Code's sandbox, which settings.json turns
-	# on. chafa draws the images for img, in components/zsh/sh_functions.
+	# on. chafa draws the images for img, in components/zsh/sh_functions. f3d
+	# turns a 3D model into one, and xvfb gives it a display to draw on over SSH.
 	sudo apt-get -y install \
 		awscli \
 		make \
@@ -103,9 +104,11 @@ ubuntu)
 		bubblewrap \
 		chafa \
 		emacs-nox \
+		f3d \
 		jq \
 		socat \
 		tmux \
+		xvfb \
 		zsh
 
 	# bw, Bitwarden's command line, on a server too. Like the desktop app below,
