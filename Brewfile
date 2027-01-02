@@ -81,6 +81,7 @@ brew "tree-sitter@0.25"
 cask "claude-code@latest"
 cask "claude"
 brew "opencode"
+cask "codex"
 tap "allthingsclaude/battery", trusted: true
 cask "allthingsclaude/battery/claude-battery"
 
