@@ -1,7 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  // Read from files outside the repository: the key is a secret, and each
-  // machine can pick its own model.
+  // The key is a secret, so it is read from a file outside the repository.
   "providers": {
     "openrouter": {
       "settings": {
@@ -9,7 +8,7 @@
       }
     }
   },
-  "model": "{file:~/.config/opencode/openrouter/model}",
+  "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
   "permission": {
     "edit": "allow",
     "list": "allow",
