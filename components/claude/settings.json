@@ -36,7 +36,7 @@
       "/tmp/claude"
     ]
   },
-  "model": "opus[1m]",
+  "model": "opus",
   "hooks": {
     "Notification": [
       {
@@ -136,11 +136,16 @@
   },
   "autoUpdatesChannel": "stable",
   "tui": "fullscreen",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
   "skipWorkflowUsageWarning": true,
   "autoCompactEnabled": true,
+  "switchModelsOnFlag": false,
   "teammateMode": "auto",
   "remoteControlAtStartup": false,
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
-  "switchModelsOnFlag": false
+  "voiceEnabled": true
 }
