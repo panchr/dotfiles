@@ -1,5 +1,15 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  // Read from files outside the repository: the key is a secret, and each
+  // machine can pick its own model.
+  "providers": {
+    "openrouter": {
+      "settings": {
+        "apiKey": "{file:~/.config/opencode/openrouter/key}"
+      }
+    }
+  },
+  "model": "{file:~/.config/opencode/openrouter/model}",
   "permission": {
     "edit": "allow",
     "list": "allow",
